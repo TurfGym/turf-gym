@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turf Gym — Jhansa Registration</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 540px; margin: 40px auto; padding: 0 16px; color: #111; }
+    .tabs { display: flex; gap: 8px; margin-top: 20px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
+    .tab-btn { padding: 8px 14px; border: 1px solid #ccc; background: #f7f7f7; cursor: pointer; font-weight: 600; border-radius: 6px 6px 0 0; }
+    .tab-btn.active { background: #111; color: #fff; border-color: #111; }
+    .tab-panel { display: none; margin-top: 12px; }
+    .tab-panel.active { display: block; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    input, select, textarea, button { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; font-family: inherit; }
+    .goal-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .goal-chip { display: flex; align-items: center; gap: 8px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-weight: 500; margin-top: 0; cursor: pointer; }
+    .goal-chip input { width: auto; margin: 0; }
+    button[type="submit"] { margin-top: 22px; cursor: pointer; font-weight: 600; background: #111; color: #fff; border: none; border-radius: 6px; }
+    #status { margin-top: 14px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>Turf Gym Registration</h1>
+  <p>Jhansa (136130) — Submit your details and fitness goals to reserve a spot.</p>
+
+  <form id="turf-reg-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="abe62afb-d6e9-41f9-84db-d2237dbae1fc" />
+    <input type="hidden" name="subject" value="New Turf Gym Registration (Jhansa)" />
+    <input type="hidden" name="from_name" value="Turf Gym Website" />
+    <input type="hidden" name="goals" id="goals-summary" value="" />
+    <!-- Honeypot spam trap -->
+    <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="details">Details</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="goals">Goals</button>
+    </div>
+
+    <div id="panel-details" class="tab-panel active" role="tabpanel">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" required />
+
+      <label for="phone">Phone / WhatsApp Number</label>
+      <input id="phone" name="phone" type="tel" required />
+
+      <label for="email">Email (for confirmation)</label>
+      <input id="email" name="email" type="email" />
+
+      <label for="plan">Preferred Batch / Plan</label>
+      <select id="plan" name="plan">
+        <option value="Morning">Morning Batch</option>
+        <option value="Evening">Evening Batch</option>
+        <option value="Flexible">Flexible</option>
+      </select>
+    </div>
+
+    <div id="panel-goals" class="tab-panel" role="tabpanel">
+      <label>Primary Fitness Goals (select all that apply)</label>
+      <div class="goal-options">
+        <label class="goal-chip"><input type="checkbox" class="goal-check" value="Weight Loss" /> Weight Loss</label>
+        <label class="goal-chip"><input type="checkbox" class="goal-check" value="Muscle Gain" /> Muscle Gain</label>
+        <label class="goal-chip"><input type="checkbox" class="goal-check" value="Strength & Conditioning" /> Strength &amp; Conditioning</label>
+        <label class="goal-chip"><input type="checkbox" class="goal-check" value="Stamina / Cardio" /> Stamina / Cardio</label>
+        <label class="goal-chip"><input type="checkbox" class="goal-check" value="Turf Sports Fitness" /> Turf Sports Fitness</label>
+        <label class="goal-chip"><input type="checkbox" class="goal-check" value="General Health" /> General Health</label>
+      </div>
+
+      <label for="goal-notes">Target / Notes (optional)</label>
+      <textarea id="goal-notes" name="goal_notes" rows="3" placeholder="e.g., Lose 3 kg by next month, beginner, knee-friendly workouts"></textarea>
+    </div>
+
+    <button type="submit">Submit Registration</button>
+    <p id="status" aria-live="polite"></p>
+  </form>
+
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const panels = {
+      details: document.getElementById("panel-details"),
+      goals: document.getElementById("panel-goals")
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        Object.entries(panels).forEach(([key, panel]) => {
+          panel.classList.toggle("active", key === target);
+        });
+      });
+    });
+
+    const form = document.getElementById("turf-reg-form");
+    const statusEl = document.getElementById("status");
+    const goalsSummaryEl = document.getElementById("goals-summary");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const selectedGoals = Array.from(document.querySelectorAll(".goal-check:checked")).map((cb) => cb.value);
+      goalsSummaryEl.value = selectedGoals.length ? selectedGoals.join(", ") : "Not specified";
+
+      statusEl.textContent = "Submitting...";
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.textContent = "Registration received. We will contact you shortly.";
+          form.reset();
+          goalsSummaryEl.value = "";
+        } else {
+          statusEl.textContent = data.message || "Could not submit. Please try again.";
+        }
+      } catch {
+        statusEl.textContent = "Network error. Please try again.";
+      }
+    });
+  </script>
+</body>
+</html>
