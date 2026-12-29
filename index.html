@@ -3,331 +3,576 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Turf Gym — Jhansa Registration</title>
+  <title>Turf Gym Membership Registration</title>
   <style>
     :root {
-      --bg: #0b1310;
-      --card: #13221c;
-      --card-2: #182b23;
-      --text: #f3f8f5;
-      --muted: #a7bdb2;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --border: rgba(255, 255, 255, 0.14);
+      --bg: #070d12;
+      --surface: #0d161d;
+      --card: #111d26;
+      --card-hover: #162632;
+      --text: #f3f7fa;
+      --muted: #98a8b5;
+      --green: #16a34a;
+      --green-bright: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --purple-soft: rgba(124, 58, 237, 0.22);
+      --purple-border: rgba(167, 139, 250, 0.45);
+      --border: rgba(255, 255, 255, 0.11);
     }
     * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #163327 0%, var(--bg) 58%);
-      color: var(--text);
       margin: 0;
       min-height: 100vh;
-      padding: 24px 14px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(22, 163, 74, 0.22) 0%, transparent 45%),
+        linear-gradient(180deg, #0a1814 0%, var(--bg) 36%);
+      color: var(--text);
+      padding: 18px 12px 36px;
     }
-    .wrap {
-      max-width: 560px;
+    .app {
+      max-width: 460px;
       margin: 0 auto;
+    }
+    .brand-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       background: var(--card);
       border: 1px solid var(--border);
+      padding: 10px 18px;
       border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    h1 { margin: 10px 0 4px; font-size: 1.6rem; }
-    .sub { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    .tabs {
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 18px;
-      background: var(--bg);
-      padding: 6px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      place-items: center;
+      color: var(--green-bright);
+      font-size: 1rem;
+      font-weight: 900;
     }
-    .tab-btn {
-      padding: 10px 12px;
+    .address-chip {
+      margin-top: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      color: #cfe3d8;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      text-align: center;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .stepper-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      cursor: pointer;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.85rem;
       font-weight: 700;
-      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--green);
+      color: #fff;
+    }
+    .progress-track {
+      margin-top: 12px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: var(--green-bright);
+      transition: width 0.25s ease;
+    }
+    h2.section-title {
+      margin: 18px 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+    }
+    .section-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
       font-size: 0.95rem;
+      line-height: 1.45;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #062016;
-    }
-    .tab-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .tab-panel { display: none; margin-top: 14px; }
-    .tab-panel.active { display: block; }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
 
     label.field-label {
       display: block;
       margin-top: 14px;
-      font-weight: 600;
       font-size: 0.92rem;
+      font-weight: 600;
+      color: #e6eef4;
     }
-    input, select, textarea {
+    .req { color: var(--green-bright); }
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    select {
       width: 100%;
-      padding: 11px 12px;
-      margin-top: 6px;
-      border-radius: 10px;
+      margin-top: 7px;
+      padding: 13px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--card-2);
+      background: var(--surface);
       color: var(--text);
+      font-size: 1rem;
       font-family: inherit;
-      font-size: 0.95rem;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--accent);
+    input:focus, select:focus {
+      outline: 2px solid var(--green-bright);
       outline-offset: 1px;
     }
 
-    .goal-options {
+    .plan-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 10px;
       margin-top: 8px;
     }
-    .goal-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      border-radius: 10px;
-      font-weight: 500;
-      font-size: 0.92rem;
+    .plan-card {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      color: var(--text);
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .goal-chip input { width: auto; margin: 0; accent-color: var(--accent); }
+    .plan-card:hover { background: var(--card-hover); }
+    .plan-card.selected {
+      border-color: var(--green-bright);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .plan-duration { font-size: 0.95rem; color: #dbe7ef; font-weight: 600; }
+    .plan-price { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
+    .plan-monthly { font-size: 0.88rem; color: var(--green-bright); margin-top: 3px; font-weight: 600; }
+    .best-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
 
-    .nav-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .secondary-btn {
-      flex: 1;
-      padding: 12px;
-      border-radius: 12px;
+    .option-box {
+      margin-top: 14px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--card-2);
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .option-title { font-weight: 700; font-size: 1rem; }
+    .option-sub { color: #eab308; font-size: 0.88rem; margin-top: 4px; font-weight: 600; }
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .choice-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
       color: var(--text);
       font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
     }
-    .primary-btn, button[type="submit"] {
+    .choice-btn.selected {
+      border-color: var(--green-bright);
+      background: var(--green-soft);
+      color: #86efac;
+    }
+
+    .timing-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .stack-choices {
+      display: grid;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .wide-choice {
       width: 100%;
-      margin-top: 18px;
-      padding: 13px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
+      text-align: center;
+    }
+    .wide-choice.selected {
+      border-color: var(--green-bright);
+      background: var(--green-soft);
+      color: #86efac;
+    }
+    .women-note {
+      margin-top: 12px;
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #e9d5ff;
+    }
+    .total-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .total-amount { font-size: 1.55rem; font-weight: 800; color: var(--green-bright); }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 16px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-key { color: var(--muted); }
+    .summary-val { font-weight: 700; text-align: right; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding: 12px 4px 4px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+    .summary-total span:last-child { color: var(--green-bright); font-size: 1.45rem; }
+
+    .pay-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pay-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pay-card.selected {
+      border-color: var(--green-bright);
+      background: var(--green-soft);
+      color: #86efac;
+    }
+
+    .nav-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .nav-actions.single { grid-template-columns: 1fr; }
+    .btn-back {
+      padding: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       font-weight: 700;
       font-size: 1rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #052015;
-      border: none;
-      border-radius: 12px;
+      cursor: pointer;
     }
-    .primary-btn { margin-top: 0; }
-    #status { margin-top: 14px; font-size: 0.95rem; color: #6ee7b7; min-height: 1.2em; }
+    .btn-next {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--green-bright);
+      color: #052010;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .confirm-badge {
+      width: 64px;
+      height: 64px;
+      margin: 6px auto 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      display: grid;
+      place-items: center;
+      color: var(--green-bright);
+      font-size: 1.9rem;
+      font-weight: 900;
+    }
+    .center { text-align: center; }
+    .ref-val { color: var(--green-bright); font-family: ui-monospace, monospace; }
+    .status-msg {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #86efac;
+      min-height: 1.2em;
+    }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 18px;
+    }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .lang-switch, .nav-actions, .footer-note, #print-btn, #reset-btn { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <span class="badge">Jhansa • 136130</span>
-    <h1>Turf Gym Registration</h1>
-    <p class="sub">Enter your details first to unlock the Goals tab—both send together.</p>
+  <div class="app">
+    <header class="brand-header">
+      <div class="brand-pill">
+        <span class="brand-icon">TG</span>
+        <span>Turf Gym</span>
+      </div>
+      <div class="address-chip" id="address-text">
+        Turf Gym, Old Anaj Mandi, Jhansa-136130
+      </div>
+    </header>
 
-    <form id="turf-reg-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="abe62afb-d6e9-41f9-84db-d2237dbae1fc" />
-      <input type="hidden" name="subject" value="New Turf Gym Registration (Jhansa)" />
-      <input type="hidden" name="from_name" value="Turf Gym Website" />
-      <input type="hidden" name="selected_goals" id="goals-summary" value="" />
-      <input type="hidden" name="form_summary" id="full-summary" value="" />
-      <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
-
-      <div class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="details" id="tab-details">1. Details</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="goals" id="tab-goals" disabled>2. Goals</button>
+    <section class="card">
+      <div class="stepper-top">
+        <span class="step-label" id="step-label">STEP 1 OF 4</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="pa">ਪੰਜਾਬੀ</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
       </div>
 
-      <div id="panel-details" class="tab-panel active" role="tabpanel">
-        <label class="field-label" for="name">Full Name</label>
-        <input id="name" name="name" type="text" required />
+      <!-- STEP 1: Member Registration -->
+      <div class="step-panel active" id="step-1">
+        <h2 class="section-title" id="s1-title">Member Registration</h2>
+        <p class="section-sub" id="s1-sub">Please enter your basic details to get started.</p>
 
-        <label class="field-label" for="phone">Phone / WhatsApp Number</label>
-        <input id="phone" name="phone" type="tel" required />
+        <label class="field-label" for="full-name"><span id="lbl-name">Full Name</span> <span class="req">*</span></label>
+        <input id="full-name" type="text" placeholder="Enter your full name" required />
 
-        <label class="field-label" for="email">Email (for confirmation)</label>
-        <input id="email" name="email" type="email" />
+        <label class="field-label" for="phone"><span id="lbl-phone">Phone Number (10 Digits)</span> <span class="req">*</span></label>
+        <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="+91 9876543210" required />
 
-        <label class="field-label" for="plan">Preferred Batch / Plan</label>
-        <select id="plan" name="plan">
-          <option value="Morning">Morning Batch</option>
-          <option value="Evening">Evening Batch</option>
-          <option value="Flexible">Flexible</option>
+        <label class="field-label" for="dob"><span id="lbl-dob">Date of Birth</span> <span class="req">*</span></label>
+        <input id="dob" type="date" required />
+
+        <label class="field-label" for="gender"><span id="lbl-gender">Gender</span> <span class="req">*</span></label>
+        <select id="gender" required>
+          <option value="" id="opt-gender-default">Select Gender</option>
+          <option value="Male" id="opt-male">Male</option>
+          <option value="Female" id="opt-female">Female</option>
+          <option value="Other" id="opt-other">Other</option>
         </select>
 
-        <div class="nav-row">
-          <button type="button" class="primary-btn" id="to-goals-btn">Continue to Goals →</button>
+        <div class="nav-actions single">
+          <button type="button" class="btn-next" id="next-1">Next</button>
         </div>
       </div>
 
-      <div id="panel-goals" class="tab-panel" role="tabpanel">
-        <label class="field-label">Primary Fitness Goals (select all that apply)</label>
-        <div class="goal-options">
-          <label class="goal-chip"><input type="checkbox" class="goal-check" value="Weight Loss" /> Weight Loss</label>
-          <label class="goal-chip"><input type="checkbox" class="goal-check" value="Muscle Gain" /> Muscle Gain</label>
-          <label class="goal-chip"><input type="checkbox" class="goal-check" value="Strength & Conditioning" /> Strength &amp; Conditioning</label>
-          <label class="goal-chip"><input type="checkbox" class="goal-check" value="Stamina / Cardio" /> Stamina / Cardio</label>
-          <label class="goal-chip"><input type="checkbox" class="goal-check" value="Turf Sports Fitness" /> Turf Sports Fitness</label>
-          <label class="goal-chip"><input type="checkbox" class="goal-check" value="General Health" /> General Health</label>
+      <!-- STEP 2: Membership Plans & Preferences -->
+      <div class="step-panel" id="step-2">
+        <h2 class="section-title" id="s2-title">Membership Plans &amp; Preferences</h2>
+        <p class="section-sub" id="s2-sub">Choose your duration, trainer option, and arrival time.</p>
+
+        <label class="field-label"><span id="lbl-plan">Select a Membership Plan</span> <span class="req">*</span></label>
+        <div class="plan-grid" id="plan-grid">
+          <button type="button" class="plan-card" data-plan="1 Month" data-price="2000">
+            <div class="plan-duration" data-i18n="p1">1 Month</div>
+            <div class="plan-price">₹2,000</div>
+            <div class="plan-monthly" data-i18n="p1m">₹2,000 / month</div>
+          </button>
+          <button type="button" class="plan-card selected" data-plan="3 Months" data-price="4500">
+            <div class="plan-duration" data-i18n="p3">3 Months</div>
+            <div class="plan-price">₹4,500</div>
+            <div class="plan-monthly" data-i18n="p3m">₹1,500 / month</div>
+          </button>
+          <button type="button" class="plan-card" data-plan="6 Months" data-price="7500">
+            <div class="plan-duration" data-i18n="p6">6 Months</div>
+            <div class="plan-price">₹7,500</div>
+            <div class="plan-monthly" data-i18n="p6m">₹1,250 / month</div>
+          </button>
+          <button type="button" class="plan-card" data-plan="12 Months" data-price="12000">
+            <span class="best-badge" id="best-value-badge">BEST VALUE</span>
+            <div class="plan-duration" data-i18n="p12">12 Months</div>
+            <div class="plan-price">₹12,000</div>
+            <div class="plan-monthly" data-i18n="p12m">₹1,000 / month</div>
+          </button>
         </div>
 
-        <label class="field-label" for="goal-notes">Target / Notes (optional)</label>
-        <textarea id="goal-notes" name="goal_notes" rows="3" placeholder="e.g., Lose 3 kg by next month, beginner, knee-friendly workouts"></textarea>
-
-        <div class="nav-row">
-          <button type="button" class="secondary-btn" id="to-details-btn">← Edit Details</button>
+        <div class="option-box">
+          <div class="option-title" id="trainer-q">Do you require a personal trainer?</div>
+          <div class="option-sub" id="trainer-fee">Charges: ₹4,000 per month</div>
+          <div class="choice-row">
+            <button type="button" class="choice-btn" id="trainer-yes" data-trainer="yes">Yes</button>
+            <button type="button" class="choice-btn selected" id="trainer-no" data-trainer="no">No</button>
+          </div>
         </div>
 
-        <button type="submit">Submit Registration (Details + Goals)</button>
+        <div class="option-box">
+          <div class="option-title" id="arrival-q">Preferred Time of Arrival</div>
+          <div class="timing-pill" id="gym-timings">Gym Timings: 5:30 AM – 9:30 PM</div>
+          <div class="stack-choices">
+            <button type="button" class="wide-choice" id="arrival-specific" data-arrival="Specific Time of Arrival">Specific Time of Arrival</button>
+            <button type="button" class="wide-choice selected" id="arrival-flexible" data-arrival="Open-ended / Flexible">Open-ended / Flexible</button>
+          </div>
+          <div id="specific-time-wrap" style="display:none; margin-top:10px;">
+            <input type="time" id="specific-time" value="06:30" />
+          </div>
+          <div class="women-note" id="women-note">
+            ⓘ Special timings for a women-only batch are available. Please consult the receptionist for details.
+          </div>
+        </div>
+
+        <div class="total-box">
+          <span id="est-total-label">Estimated Total Fee</span>
+          <span class="total-amount" id="est-total-val">₹4,500</span>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-back" id="back-2">Back</button>
+          <button type="button" class="btn-next" id="next-2">Next</button>
+        </div>
       </div>
 
-      <p id="status" aria-live="polite"></p>
-    </form>
-  </main>
+      <!-- STEP 3: Review & Payment Method -->
+      <div class="step-panel" id="step-3">
+        <h2 class="section-title" id="s3-title">Review &amp; Payment Method</h2>
+        <p class="section-sub" id="s3-sub">Verify your details and select how you would like to pay.</p>
 
-  <script>
-    const tabDetails = document.getElementById("tab-details");
-    const tabGoals = document.getElementById("tab-goals");
-    const panelDetails = document.getElementById("panel-details");
-    const panelGoals = document.getElementById("panel-goals");
-    const statusEl = document.getElementById("status");
+        <div class="summary-box">
+          <div class="summary-row"><span class="summary-key" id="sum-k-name">Full Name</span><span class="summary-val" id="sum-name">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-phone">Phone Number</span><span class="summary-val" id="sum-phone">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-dobg">DOB / Gender</span><span class="summary-val" id="sum-dobg">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-plan">Selected Plan</span><span class="summary-val" id="sum-plan">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-trainer">Personal Trainer</span><span class="summary-val" id="sum-trainer">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-arrival">Arrival Timing</span><span class="summary-val" id="sum-arrival">—</span></div>
+        </div>
 
-    const nameInput = document.getElementById("name");
-    const phoneInput = document.getElementById("phone");
+        <div class="summary-total">
+          <span id="sum-k-total">Total Amount</span>
+          <span id="sum-total">₹4,500</span>
+        </div>
 
-    let goalsUnlocked = false;
+        <label class="field-label"><span id="lbl-pay">Choose Payment Method</span> <span class="req">*</span></label>
+        <div class="pay-grid" id="pay-grid">
+          <button type="button" class="pay-card" data-pay="UPI"><span>📱</span><span id="pay-upi">UPI</span></button>
+          <button type="button" class="pay-card" data-pay="Card"><span>💳</span><span id="pay-card">Card</span></button>
+          <button type="button" class="pay-card selected" data-pay="Cash at Gym"><span>💵</span><span id="pay-cash">Cash at Gym</span></button>
+        </div>
 
-    function detailsValid() {
-      const nameOk = nameInput.value.trim().length > 0;
-      const phoneOk = phoneInput.value.trim().length >= 7;
-      return nameOk && phoneOk;
-    }
+        <div class="nav-actions">
+          <button type="button" class="btn-back" id="back-3">Back</button>
+          <button type="button" class="btn-next" id="confirm-btn">Confirm Registration</button>
+        </div>
+        <div class="status-msg" id="submit-status"></div>
+      </div>
 
-    function setGoalsUnlocked(unlocked) {
-      goalsUnlocked = unlocked;
-      tabGoals.disabled = !unlocked;
-    }
+      <!-- STEP 4: Confirmation -->
+      <div class="step-panel" id="step-4">
+        <div class="center">
+          <div class="confirm-badge">✓</div>
+          <h2 class="section-title" id="s4-title">Registration Confirmed!</h2>
+          <p class="section-sub" id="s4-sub">Welcome to Turf Gym. Show this confirmation at the reception desk.</p>
+        </div>
 
-    function switchTab(target) {
-      if (target === "goals" && !goalsUnlocked) {
-        statusEl.textContent = "Fill Name and Phone first, then tap Continue to Goals.";
-        return;
-      }
-      const isGoals = target === "goals";
-      tabDetails.classList.toggle("active", !isGoals);
-      tabGoals.classList.toggle("active", isGoals);
-      tabDetails.setAttribute("aria-selected", String(!isGoals));
-      tabGoals.setAttribute("aria-selected", String(isGoals));
-      panelDetails.classList.toggle("active", !isGoals);
-      panelGoals.classList.toggle("active", isGoals);
-      statusEl.textContent = "";
-    }
-
-    document.getElementById("to-goals-btn").addEventListener("click", () => {
-      if (!detailsValid()) {
-        nameInput.reportValidity();
-        if (nameInput.value.trim()) phoneInput.reportValidity();
-        statusEl.textContent = "Enter your name and a valid phone number to unlock Goals.";
-        return;
-      }
-      setGoalsUnlocked(true);
-      switchTab("goals");
-    });
-
-    tabDetails.addEventListener("click", () => switchTab("details"));
-    tabGoals.addEventListener("click", () => switchTab("goals"));
-    document.getElementById("to-details-btn").addEventListener("click", () => switchTab("details"));
-
-    [nameInput, phoneInput].forEach((el) => {
-      el.addEventListener("input", () => {
-        if (goalsUnlocked && !detailsValid()) {
-          setGoalsUnlocked(false);
-        }
-      });
-    });
-
-    const form = document.getElementById("turf-reg-form");
-    const goalsSummaryEl = document.getElementById("goals-summary");
-    const fullSummaryEl = document.getElementById("full-summary");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!detailsValid()) {
-        setGoalsUnlocked(false);
-        switchTab("details");
-        statusEl.textContent = "Please complete Name and Phone before submitting.";
-        return;
-      }
-
-      const nameVal = nameInput.value.trim();
-      const phoneVal = phoneInput.value.trim();
-      const emailVal = document.getElementById("email").value.trim() || "Not provided";
-      const planVal = document.getElementById("plan").value;
-      const notesVal = document.getElementById("goal-notes").value.trim() || "None";
-
-      const selectedGoals = Array.from(document.querySelectorAll(".goal-check:checked")).map((cb) => cb.value);
-      const goalsText = selectedGoals.length ? selectedGoals.join(", ") : "Not specified";
-
-      goalsSummaryEl.value = goalsText;
-      fullSummaryEl.value =
-        `Name: ${nameVal} | Phone: ${phoneVal} | Email: ${emailVal} | Plan: ${planVal} | Goals: ${goalsText} | Notes: ${notesVal}`;
-
-      statusEl.textContent = "Submitting...";
-      const formData = new FormData(form);
-
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          body: formData
-        });
-        const data = await res.json();
-        if (data.success) {
-          statusEl.textContent = "Registration received (Details + Goals sent).";
-          form.reset();
-          goalsSummaryEl.value = "";
-          fullSummaryEl.value = "";
-          setGoalsUnlocked(false);
-          switchTab("details");
-        } else {
-          statusEl.textContent = data.message || "Could not submit. Please try again.";
-        }
-      } catch {
-        statusEl.textContent = "Network error. Please try again.";
-      }
-    });
-  </script>
-</body>
-</html>
-
+        <div class="summary-box">
+          <div class="summary-row"><span class="summary-key" id="conf-k-ref">Reference ID</span><span class="summary-val ref-val" id="conf-ref">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="conf-k-name">Full Name</span><span class="summary-val" id="conf-name">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="conf-k-phone">Phone Number</span><span class="summary-val" id="conf-phone">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="conf-k-plan">Selected Plan</span><span class="summary-val" id="conf-plan">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="conf-k-trainer">Personal Trainer</span><span cla
