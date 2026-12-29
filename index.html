@@ -318,7 +318,6 @@
     </nav>
 
     <form class="card" id="regForm" novalidate>
-      <!-- Step 1: Language -->
       <section class="panel active" data-step="0">
         <h2 class="section-title" id="t-s1">Choose Your Language</h2>
         <div class="option-grid">
@@ -337,7 +336,6 @@
         </div>
       </section>
 
-      <!-- Step 2: Personal Details -->
       <section class="panel" data-step="1">
         <h2 class="section-title" id="t-s2">Personal Details</h2>
         <div class="grid-2">
@@ -369,7 +367,6 @@
         </div>
       </section>
 
-      <!-- Step 3: Goals & Timings -->
       <section class="panel" data-step="2">
         <h2 class="section-title" id="t-s3">Goals, Health &amp; Timings</h2>
         <div class="notice" id="t-women-notice">
@@ -414,7 +411,6 @@
         </div>
       </section>
 
-      <!-- Step 4: Plan & Trainer -->
       <section class="panel" data-step="3">
         <h2 class="section-title" id="t-s4">Choose Membership Plan</h2>
         <div class="plans-grid">
@@ -457,7 +453,6 @@
         </label>
       </section>
 
-      <!-- Step 5: Payment -->
       <section class="panel" data-step="4">
         <h2 class="section-title" id="t-s5">Payment</h2>
         <div class="summary" id="summaryBox"></div>
@@ -485,7 +480,6 @@
         <div class="error" id="err-pay"></div>
       </section>
 
-      <!-- Receipt -->
       <section class="panel" data-step="5">
         <div class="receipt" id="receiptBox"></div>
       </section>
@@ -498,88 +492,216 @@
   </main>
 
   <script>
-    const i18n = {
-      en: {
-        badge: "Membership Registration",
-        title: "IronPulse Fitness Club",
-        subtitle: "Multi-step enrollment in your preferred language.",
-        s1: "Choose Your Language",
-        s2: "Personal Details",
-        s3: "Goals, Health & Timings",
-        s4: "Choose Membership Plan",
-        s5: "Payment",
-        women: "Special Notice: Separate special workout timings are available for women only.",
-        fixed: "Fixed Time", fixedSub: "Same slot daily",
-        flex: "Flexible", flexSub: "Any open slot",
-        trainerTitle: "Personal Trainer Add-on (+₹4,000 / month)",
-        trainerSub: "Dedicated 1-on-1 coaching calculated for your selected plan duration.",
-        cash: "Cash at Gym", cashSub: "Pay at front desk on Day 1",
-        upi: "UPI", upiSub: "Currently under work",
-        upiWarn: "UPI payment is currently under work. Please select Cash at Gym to complete your registration.",
-        next: "Next", back: "Back", submit: "Confirm Membership",
-        mobileErr: "Enter a valid 10-digit mobile number."
-      },
-      hi: {
-        badge: "सदस्यता पंजीकरण",
-        title: "आयरनपल्स फिटनेस क्लब",
-        subtitle: "अपनी पसंद की भाषा में सदस्यता फॉर्म भरें।",
-        s1: "भाषा चुनें",
-        s2: "व्यक्तिगत विवरण",
-        s3: "लक्ष्य, स्वास्थ्य और समय",
-        s4: "प्लान चुनें",
-        s5: "भुगतान",
-        women: "विशेष सूचना: केवल महिलाओं के लिए अलग विशेष समय उपलब्ध है।",
-        fixed: "तय समय", fixedSub: "रोज़ एक ही स्लॉट",
-        flex: "लचीला", flexSub: "किसी भी खाली समय में",
-        trainerTitle: "पर्सनल ट्रेनर (+₹4,000 / माह)",
-        trainerSub: "चुने गए प्लान की अवधि के अनुसार शुल्क जोड़ा जाएगा।",
-        cash: "जिम में नकद", cashSub: "पहले दिन रिसेप्शन पर भुगतान करें",
-        upi: "UPI", upiSub: "फ़िलहाल काम जारी है",
-        upiWarn: "UPI भुगतान अभी अंडर वर्क है। कृपया आगे बढ़ने के लिए जिम में नकद चुनें।",
-        next: "आगे", back: "पीछे", submit: "पुष्टि करें",
-        mobileErr: "कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।"
-      },
-      pa: {
-        badge: "ਮੈਂਬਰਸ਼ਿਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
-        title: "ਆਇਰਨਪਲਸ ਫਿਟਨੈੱਸ ਕਲੱਬ",
-        subtitle: "ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਵਿੱਚ ਫਾਰਮ ਭਰੋ।",
-        s1: "ਭਾਸ਼ਾ ਚੁਣੋ",
-        s2: "ਨਿੱਜੀ ਵੇਰਵੇ",
-        s3: "ਟੀਚੇ, ਸਿਹਤ ਅਤੇ ਸਮਾਂ",
-        s4: "ਪਲਾਨ ਚੁਣੋ",
-        s5: "ਭੁਗਤਾਨ",
-        women: "ਖਾਸ ਸੂਚਨਾ: ਸਿਰਫ਼ ਮਹਿਲਾਵਾਂ ਲਈ ਵੱਖਰਾ ਖ਼ਾਸ ਸਮਾਂ ਉਪਲਬਧ ਹੈ।",
-        fixed: "ਨਿਸ਼ਚਿਤ ਸਮਾਂ", fixedSub: "ਰੋਜ਼ ਇੱਕੋ ਸਲਾਟ",
-        flex: "ਲਚਕਦਾਰ", flexSub: "ਕਿਸੇ ਵੀ ਖਾਲੀ ਸਮੇਂ",
-        trainerTitle: "ਪਰਸਨਲ ਟ੍ਰੇਨਰ (+₹4,000 / ਮਹੀਨਾ)",
-        trainerSub: "ਚੁਣੇ ਪਲਾਨ ਦੇ ਮਹੀਨਿਆਂ ਅਨੁਸਾਰ ਫੀਸ ਜੁੜੇਗੀ।",
-        cash: "ਜਿਮ ਵਿੱਚ ਨਕਦ", cashSub: "ਪਹਿਲੇ ਦਿਨ ਕਾਊਂਟਰ 'ਤੇ ਭੁਗਤਾਨ ਕਰੋ",
-        upi: "UPI", upiSub: "ਫਿਲਹਾਲ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ",
-        upiWarn: "UPI ਭੁਗਤਾਨ ਇਸ ਵੇਲੇ ਅੰਡਰ ਵਰਕ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਿਮ ਵਿੱਚ ਨਕਦ ਚੁਣੋ।",
-        next: "ਅੱਗੇ", back: "ਪਿੱਛੇ", submit: "ਪੁਸ਼ਟੀ ਕਰੋ",
-        mobileErr: "ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।"
+    (function () {
+      const i18n = {
+        en: {
+          badge: "Membership Registration",
+          title: "IronPulse Fitness Club",
+          subtitle: "Multi-step enrollment in your preferred language.",
+          s1: "Choose Your Language",
+          s2: "Personal Details",
+          s3: "Goals, Health & Timings",
+          s4: "Choose Membership Plan",
+          s5: "Payment",
+          women: "Special Notice: Separate special workout timings are available for women only.",
+          fixed: "Fixed Time", fixedSub: "Same slot daily",
+          flex: "Flexible", flexSub: "Any open slot",
+          trainerTitle: "Personal Trainer Add-on (+₹4,000 / month)",
+          trainerSub: "Dedicated 1-on-1 coaching calculated for your selected plan duration.",
+          cash: "Cash at Gym", cashSub: "Pay at front desk on Day 1",
+          upi: "UPI", upiSub: "Currently under work",
+          upiWarn: "UPI payment is currently under work. Please select Cash at Gym to complete your registration.",
+          next: "Next", back: "Back", submit: "Confirm Membership",
+          mobileErr: "Enter a valid 10-digit mobile number."
+        },
+        hi: {
+          badge: "सदस्यता पंजीकरण",
+          title: "आयरनपल्स फिटनेस क्लब",
+          subtitle: "अपनी पसंद की भाषा में सदस्यता फॉर्म भरें।",
+          s1: "भाषा चुनें",
+          s2: "व्यक्तिगत विवरण",
+          s3: "लक्ष्य, स्वास्थ्य और समय",
+          s4: "प्लान चुनें",
+          s5: "भुगतान",
+          women: "विशेष सूचना: केवल महिलाओं के लिए अलग विशेष समय उपलब्ध है।",
+          fixed: "तय समय", fixedSub: "रोज़ एक ही स्लॉट",
+          flex: "लचीला", flexSub: "किसी भी खाली समय में",
+          trainerTitle: "पर्सनल ट्रेनर (+₹4,000 / माह)",
+          trainerSub: "चुने गए प्लान की अवधि के अनुसार शुल्क जोड़ा जाएगा।",
+          cash: "जिम में नकद", cashSub: "पहले दिन रिसेप्शन पर भुगतान करें",
+          upi: "UPI", upiSub: "फ़िलहाल काम जारी है",
+          upiWarn: "UPI भुगतान अभी अंडर वर्क है। कृपया आगे बढ़ने के लिए जिम में नकद चुनें।",
+          next: "आगे", back: "पीछे", submit: "पुष्टि करें",
+          mobileErr: "कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।"
+        },
+        pa: {
+          badge: "ਮੈਂਬਰਸ਼ਿਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+          title: "ਆਇਰਨਪਲਸ ਫਿਟਨੈੱਸ ਕਲੱਬ",
+          subtitle: "ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਵਿੱਚ ਫਾਰਮ ਭਰੋ।",
+          s1: "ਭਾਸ਼ਾ ਚੁਣੋ",
+          s2: "ਨਿੱਜੀ ਵੇਰਵੇ",
+          s3: "ਟੀਚੇ, ਸਿਹਤ ਅਤੇ ਸਮਾਂ",
+          s4: "ਪਲਾਨ ਚੁਣੋ",
+          s5: "ਭੁਗਤਾਨ",
+          women: "ਖਾਸ ਸੂਚਨਾ: ਸਿਰਫ਼ ਮਹਿਲਾਵਾਂ ਲਈ ਵੱਖਰਾ ਖ਼ਾਸ ਸਮਾਂ ਉਪਲਬਧ ਹੈ।",
+          fixed: "ਨਿਸ਼ਚਿਤ ਸਮਾਂ", fixedSub: "ਰੋਜ਼ ਇੱਕੋ ਸਲਾਟ",
+          flex: "ਲਚਕਦਾਰ", flexSub: "ਕਿਸੇ ਵੀ ਖਾਲੀ ਸਮੇਂ",
+          trainerTitle: "ਪਰਸਨਲ ਟ੍ਰੇਨਰ (+₹4,000 / ਮਹੀਨਾ)",
+          trainerSub: "ਚੁਣੇ ਪਲਾਨ ਦੇ ਮਹੀਨਿਆਂ ਅਨੁਸਾਰ ਫੀਸ ਜੁੜੇਗੀ।",
+          cash: "ਜਿਮ ਵਿੱਚ ਨਕਦ", cashSub: "ਪਹਿਲੇ ਦਿਨ ਕਾਊਂਟਰ 'ਤੇ ਭੁਗਤਾਨ ਕਰੋ",
+          upi: "UPI", upiSub: "ਫਿਲਹਾਲ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ",
+          upiWarn: "UPI ਭੁਗਤਾਨ ਇਸ ਵੇਲੇ ਅੰਡਰ ਵਰਕ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਿਮ ਵਿੱਚ ਨਕਦ ਚੁਣੋ।",
+          next: "ਅੱਗੇ", back: "ਪਿੱਛੇ", submit: "ਪੁਸ਼ਟੀ ਕਰੋ",
+          mobileErr: "ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।"
+        }
+      };
+
+      const monthsByPlan = { "2000": 1, "4500": 3, "7500": 6, "12000": 12 };
+      let step = 0;
+
+      const panels = Array.from(document.querySelectorAll(".panel"));
+      const pills = Array.from(document.querySelectorAll(".step-pill"));
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const mobileInput = document.getElementById("mobile");
+      const form = document.getElementById("regForm");
+
+      form.addEventListener("submit", (e) => e.preventDefault());
+
+      mobileInput.addEventListener("input", () => {
+        mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+      });
+
+      function getLang() {
+        const checked = document.querySelector('input[name="lang"]:checked');
+        return checked ? checked.value : "en";
       }
-    };
 
-    const monthsByPlan = { "2000": 1, "4500": 3, "7500": 6, "12000": 12 };
-    let step = 0;
+      function applyLang() {
+        const t = i18n[getLang()] || i18n.en;
+        document.getElementById("t-badge").textContent = t.badge;
+        document.getElementById("t-title").textContent = t.title;
+        document.getElementById("t-subtitle").textContent = t.subtitle;
+        document.getElementById("t-s1").textContent = t.s1;
+        document.getElementById("t-s2").textContent = t.s2;
+        document.getElementById("t-s3").textContent = t.s3;
+        document.getElementById("t-s4").textContent = t.s4;
+        document.getElementById("t-s5").textContent = t.s5;
+        document.getElementById("t-women-notice").textContent = t.women;
+        document.getElementById("t-fixed").textContent = t.fixed;
+        document.getElementById("t-fixed-sub").textContent = t.fixedSub;
+        document.getElementById("t-flex").textContent = t.flex;
+        document.getElementById("t-flex-sub").textContent = t.flexSub;
+        document.getElementById("t-trainer-title").textContent = t.trainerTitle;
+        document.getElementById("t-trainer-sub").textContent = t.trainerSub;
+        document.getElementById("pay-cash").textContent = t.cash;
+        document.getElementById("pay-cash-sub").textContent = t.cashSub;
+        document.getElementById("pay-upi").textContent = t.upi;
+        document.getElementById("pay-upi-sub").textContent = t.upiSub;
+        document.getElementById("upiNotice").textContent = t.upiWarn;
+        prevBtn.textContent = t.back;
+        nextBtn.textContent = step === 4 ? t.submit : t.next;
+      }
 
-    const panels = [...document.querySelectorAll(".panel")];
-    const pills = [...document.querySelectorAll(".step-pill")];
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const mobileInput = document.getElementById("mobile");
+      function updateTimingUI() {
+        const modeEl = document.querySelector('input[name="timingMode"]:checked');
+        const mode = modeEl ? modeEl.value : "Fixed";
+        document.getElementById("fixedSlotWrap").style.display = mode === "Fixed" ? "block" : "none";
+      }
 
-    mobileInput.addEventListener("input", () => {
-      mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
-    });
+      function updatePaymentUI() {
+        const methodEl = document.querySelector('input[name="payment"]:checked');
+        const method = methodEl ? methodEl.value : "Cash at Gym";
+        const warn = document.getElementById("upiNotice");
+        warn.classList.toggle("show", method === "UPI");
+        document.getElementById("err-pay").textContent = "";
+      }
 
-    function getLang() {
-      return document.querySelector('input[name="lang"]:checked').value;
-    }
+      function renderSummary() {
+        const planEl = document.querySelector('input[name="plan"]:checked') || document.querySelector('input[name="plan"]');
+        const planPrice = Number(planEl.value || 2000);
+        const months = monthsByPlan[planEl.value] || 1;
+        const hasTrainer = document.getElementById("trainer").checked;
+        const trainerCost = hasTrainer ? months * 4000 : 0;
+        const total = planPrice + trainerCost;
+        const modeEl = document.querySelector('input[name="timingMode"]:checked');
+        const mode = modeEl ? modeEl.value : "Fixed";
+        const slot = mode === "Fixed" ? document.getElementById("slot").value : "Flexible";
+        const fullName = document.getElementById("fullName").value.trim() || "Member";
 
-    function applyLang() {
-      const t = i18n[getLang()];
-      document.getElementById("t-badge").textContent = t.badge;
-      document.getElementById("t-title").textContent = t.title;
-  
+        document.getElementById("summaryBox").innerHTML = `
+          <div class="summary-row"><span>Member</span><span>${fullName} (${mobileInput.value})</span></div>
+          <div class="summary-row"><span>Timing</span><span>${mode} — ${slot}</span></div>
+          <div class="summary-row"><span>Plan (${planEl.dataset.label || "1 Month"})</span><span>₹${planPrice.toLocaleString("en-IN")}</span></div>
+          <div class="summary-row"><span>Personal Trainer</span><span>${hasTrainer ? "₹" + trainerCost.toLocaleString("en-IN") : "No"}</span></div>
+          <div class="summary-row"><span>Total Payable</span><span>₹${total.toLocaleString("en-IN")}</span></div>
+        `;
+      }
+
+      function validateStep() {
+        const t = i18n[getLang()] || i18n.en;
+        if (step === 1) {
+          const name = document.getElementById("fullName").value.trim();
+          const dob = document.getElementById("dob").value;
+          const gender = document.getElementById("gender").value;
+          const mobile = mobileInput.value;
+
+          document.getElementById("err-name").textContent = name ? "" : "Required";
+          document.getElementById("err-dob").textContent = dob ? "" : "Required";
+          document.getElementById("err-gender").textContent = gender ? "" : "Required";
+          document.getElementById("err-mobile").textContent = /^\d{10}$/.test(mobile) ? "" : t.mobileErr;
+
+          return Boolean(name && dob && gender && /^\d{10}$/.test(mobile));
+        }
+        if (step === 4) {
+          const methodEl = document.querySelector('input[name="payment"]:checked');
+          if (methodEl && methodEl.value === "UPI") {
+            document.getElementById("upiNotice").classList.add("show");
+            document.getElementById("err-pay").textContent = t.upiWarn;
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function renderStep() {
+        panels.forEach((p, i) => p.classList.toggle("active", i === step));
+        pills.forEach((p, i) => {
+          p.classList.toggle("active", i === step);
+          p.classList.toggle("done", i < step);
+        });
+        prevBtn.disabled = step === 0 || step === 5;
+        if (step === 4) renderSummary();
+        if (step === 5) {
+          document.getElementById("actionsBar").style.display = "none";
+          document.getElementById("receiptBox").innerHTML = `
+            <h2>Registration Confirmed</h2>
+            <p style="margin-bottom:14px">See you at IronPulse Fitness Club. Please pay via Cash at Gym on arrival.</p>
+            ${document.getElementById("summaryBox").outerHTML}
+          `;
+        }
+        applyLang();
+      }
+
+      document.querySelectorAll('input[name="lang"]').forEach((r) => r.addEventListener("change", applyLang));
+      document.querySelectorAll('input[name="timingMode"]').forEach((r) => r.addEventListener("change", updateTimingUI));
+      document.querySelectorAll('input[name="payment"]').forEach((r) => r.addEventListener("change", updatePaymentUI));
+
+      nextBtn.addEventListener("click", () => {
+        if (!validateStep()) return;
+        step = Math.min(step + 1, 5);
+        renderStep();
+      });
+
+      prevBtn.addEventListener("click", () => {
+        step = Math.max(step - 1, 0);
+        renderStep();
+      });
+
+      updateTimingUI();
+      updatePaymentUI();
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
