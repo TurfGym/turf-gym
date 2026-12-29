@@ -33,7 +33,6 @@
     }
 
     .container { max-width: 760px; margin: 0 auto; }
-
     .header { text-align: center; margin-bottom: 24px; }
 
     .badge {
@@ -125,7 +124,6 @@
       padding: 11px 13px;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -164,13 +162,7 @@
     .choice-box strong { display: block; font-size: 1rem; color: #ffffff; }
     .choice-box small { display: block; color: #e2e8f0; margin-top: 4px; }
 
-    .price {
-      color: #ffffff;
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
+    .price { color: #ffffff; font-size: 1.3rem; font-weight: 800; margin-top: 6px; }
     .price span { font-size: 0.82rem; color: #dcfce7; font-weight: 500; }
 
     .choice-card input:checked + .choice-box {
@@ -255,11 +247,20 @@
 
     .summary-row:last-child { border-bottom: none; font-weight: 800; font-size: 1.05rem; }
 
+    .step-banner {
+      color: #fca5a5;
+      font-size: 0.9rem;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
     .actions {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 20px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
     }
 
     button {
@@ -269,7 +270,6 @@
       font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
     }
 
     .btn-secondary {
@@ -277,6 +277,8 @@
       color: #ffffff;
       border: 1px solid var(--card-border);
     }
+
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
@@ -287,12 +289,7 @@
     .btn-primary:hover { background: var(--accent-hover); }
 
     .error { color: #fca5a5; font-size: 0.85rem; margin-top: 4px; min-height: 18px; }
-
-    .receipt {
-      text-align: center;
-      padding: 12px 0;
-    }
-
+    .receipt { text-align: center; padding: 12px 0; }
     .receipt h2 { color: var(--accent-bright); margin-bottom: 8px; }
 
     @media (max-width: 640px) {
@@ -317,7 +314,7 @@
       <div class="step-pill" id="pill-4">5. Payment</div>
     </nav>
 
-    <form class="card" id="regForm" novalidate>
+    <div class="card" id="regForm">
       <section class="panel active" data-step="0">
         <h2 class="section-title" id="t-s1">Choose Your Language</h2>
         <div class="option-grid">
@@ -340,18 +337,18 @@
         <h2 class="section-title" id="t-s2">Personal Details</h2>
         <div class="grid-2">
           <div class="field">
-            <label for="fullName" id="l-name">Full Name</label>
-            <input id="fullName" type="text" placeholder="Aarav Sharma" required />
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" placeholder="Aarav Sharma" />
             <div class="error" id="err-name"></div>
           </div>
           <div class="field">
-            <label for="dob" id="l-dob">Date of Birth</label>
-            <input id="dob" type="date" required />
+            <label for="dob">Date of Birth</label>
+            <input id="dob" type="date" />
             <div class="error" id="err-dob"></div>
           </div>
           <div class="field">
-            <label for="gender" id="l-gender">Gender</label>
-            <select id="gender" required>
+            <label for="gender">Gender</label>
+            <select id="gender">
               <option value="">Select</option>
               <option value="Female">Female</option>
               <option value="Male">Male</option>
@@ -360,8 +357,8 @@
             <div class="error" id="err-gender"></div>
           </div>
           <div class="field">
-            <label for="mobile" id="l-mobile">Mobile Number (10 digits)</label>
-            <input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
+            <label for="mobile">Mobile Number (10 digits)</label>
+            <input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" />
             <div class="error" id="err-mobile"></div>
           </div>
         </div>
@@ -374,16 +371,16 @@
         </div>
 
         <div class="field">
-          <label id="l-goals">Fitness Goals</label>
+          <label>Fitness Goals</label>
           <div class="checks">
-            <label class="check-item"><input type="checkbox" name="goals" value="Weight Loss" checked /> <span id="g-loss">Weight Loss</span></label>
-            <label class="check-item"><input type="checkbox" name="goals" value="Muscle Gain" /> <span id="g-muscle">Muscle Gain</span></label>
-            <label class="check-item"><input type="checkbox" name="goals" value="Stamina" /> <span id="g-stamina">Stamina</span></label>
+            <label class="check-item"><input type="checkbox" name="goals" value="Weight Loss" checked /> Weight Loss</label>
+            <label class="check-item"><input type="checkbox" name="goals" value="Muscle Gain" /> Muscle Gain</label>
+            <label class="check-item"><input type="checkbox" name="goals" value="Stamina" /> Stamina</label>
           </div>
         </div>
 
         <div class="field">
-          <label id="l-timing-mode">Workout Timing Preference</label>
+          <label>Workout Timing Preference</label>
           <div class="grid-2">
             <label class="choice-card">
               <input type="radio" name="timingMode" value="Fixed" checked />
@@ -397,7 +394,7 @@
         </div>
 
         <div class="field" id="fixedSlotWrap">
-          <label for="slot" id="l-slot">Preferred Fixed Slot</label>
+          <label for="slot">Preferred Fixed Slot</label>
           <select id="slot">
             <option value="Morning (6 AM - 9 AM)">Morning (6 AM - 9 AM)</option>
             <option value="Women Special (10 AM - 12 PM)">Women Special (10 AM - 12 PM)</option>
@@ -406,7 +403,7 @@
         </div>
 
         <div class="field">
-          <label for="health" id="l-health">Health Concerns / Injuries</label>
+          <label for="health">Health Concerns / Injuries</label>
           <textarea id="health" placeholder="Knee pain, BP, asthma, etc."></textarea>
         </div>
       </section>
@@ -416,31 +413,19 @@
         <div class="plans-grid">
           <label class="choice-card">
             <input type="radio" name="plan" value="2000" data-label="1 Month" checked />
-            <div class="choice-box">
-              <strong id="p-1m">1 Month</strong>
-              <div class="price">₹2,000 <span>/ 1 mo</span></div>
-            </div>
+            <div class="choice-box"><strong>1 Month</strong><div class="price">₹2,000 <span>/ 1 mo</span></div></div>
           </label>
           <label class="choice-card">
             <input type="radio" name="plan" value="4500" data-label="3 Months" />
-            <div class="choice-box">
-              <strong id="p-3m">3 Months</strong>
-              <div class="price">₹4,500 <span>/ 3 mo</span></div>
-            </div>
+            <div class="choice-box"><strong>3 Months</strong><div class="price">₹4,500 <span>/ 3 mo</span></div></div>
           </label>
           <label class="choice-card">
             <input type="radio" name="plan" value="7500" data-label="6 Months" />
-            <div class="choice-box">
-              <strong id="p-6m">6 Months</strong>
-              <div class="price">₹7,500 <span>/ 6 mo</span></div>
-            </div>
+            <div class="choice-box"><strong>6 Months</strong><div class="price">₹7,500 <span>/ 6 mo</span></div></div>
           </label>
           <label class="choice-card">
             <input type="radio" name="plan" value="12000" data-label="12 Months" />
-            <div class="choice-box">
-              <strong id="p-12m">12 Months</strong>
-              <div class="price">₹12,000 <span>/ 12 mo</span></div>
-            </div>
+            <div class="choice-box"><strong>12 Months</strong><div class="price">₹12,000 <span>/ 12 mo</span></div></div>
           </label>
         </div>
 
@@ -460,23 +445,15 @@
         <div class="grid-2">
           <label class="choice-card">
             <input type="radio" name="payment" value="Cash at Gym" checked />
-            <div class="choice-box">
-              <strong id="pay-cash">Cash at Gym</strong>
-              <small id="pay-cash-sub">Pay at front desk on Day 1</small>
-            </div>
+            <div class="choice-box"><strong id="pay-cash">Cash at Gym</strong><small id="pay-cash-sub">Pay at front desk on Day 1</small></div>
           </label>
           <label class="choice-card">
             <input type="radio" name="payment" value="UPI" />
-            <div class="choice-box">
-              <strong id="pay-upi">UPI</strong>
-              <small id="pay-upi-sub">Currently under work</small>
-            </div>
+            <div class="choice-box"><strong id="pay-upi">UPI</strong><small id="pay-upi-sub">Currently under work</small></div>
           </label>
         </div>
 
-        <div class="warn-box" id="upiNotice">
-          UPI payment is currently under work. Please select Cash at Gym to complete your registration.
-        </div>
+        <div class="warn-box" id="upiNotice">UPI payment is currently under work. Please select Cash at Gym to complete your registration.</div>
         <div class="error" id="err-pay"></div>
       </section>
 
@@ -484,75 +461,60 @@
         <div class="receipt" id="receiptBox"></div>
       </section>
 
+      <div class="step-banner" id="stepBanner"></div>
+
       <div class="actions" id="actionsBar">
         <button type="button" class="btn-secondary" id="prevBtn" disabled>Back</button>
         <button type="button" class="btn-primary" id="nextBtn">Next</button>
       </div>
-    </form>
+    </div>
   </main>
 
   <script>
     (function () {
       const i18n = {
         en: {
-          badge: "Membership Registration",
-          title: "IronPulse Fitness Club",
+          badge: "Membership Registration", title: "IronPulse Fitness Club",
           subtitle: "Multi-step enrollment in your preferred language.",
-          s1: "Choose Your Language",
-          s2: "Personal Details",
-          s3: "Goals, Health & Timings",
-          s4: "Choose Membership Plan",
-          s5: "Payment",
+          s1: "Choose Your Language", s2: "Personal Details", s3: "Goals, Health & Timings",
+          s4: "Choose Membership Plan", s5: "Payment",
           women: "Special Notice: Separate special workout timings are available for women only.",
-          fixed: "Fixed Time", fixedSub: "Same slot daily",
-          flex: "Flexible", flexSub: "Any open slot",
+          fixed: "Fixed Time", fixedSub: "Same slot daily", flex: "Flexible", flexSub: "Any open slot",
           trainerTitle: "Personal Trainer Add-on (+₹4,000 / month)",
           trainerSub: "Dedicated 1-on-1 coaching calculated for your selected plan duration.",
-          cash: "Cash at Gym", cashSub: "Pay at front desk on Day 1",
-          upi: "UPI", upiSub: "Currently under work",
+          cash: "Cash at Gym", cashSub: "Pay at front desk on Day 1", upi: "UPI", upiSub: "Currently under work",
           upiWarn: "UPI payment is currently under work. Please select Cash at Gym to complete your registration.",
           next: "Next", back: "Back", submit: "Confirm Membership",
-          mobileErr: "Enter a valid 10-digit mobile number."
+          mobileErr: "Enter a valid 10-digit mobile number.",
+          fillDetails: "Please fill all required personal details before continuing."
         },
         hi: {
-          badge: "सदस्यता पंजीकरण",
-          title: "आयरनपल्स फिटनेस क्लब",
+          badge: "सदस्यता पंजीकरण", title: "आयरनपल्स फिटनेस क्लब",
           subtitle: "अपनी पसंद की भाषा में सदस्यता फॉर्म भरें।",
-          s1: "भाषा चुनें",
-          s2: "व्यक्तिगत विवरण",
-          s3: "लक्ष्य, स्वास्थ्य और समय",
-          s4: "प्लान चुनें",
-          s5: "भुगतान",
+          s1: "भाषा चुनें", s2: "व्यक्तिगत विवरण", s3: "लक्ष्य, स्वास्थ्य और समय",
+          s4: "प्लान चुनें", s5: "भुगतान",
           women: "विशेष सूचना: केवल महिलाओं के लिए अलग विशेष समय उपलब्ध है।",
-          fixed: "तय समय", fixedSub: "रोज़ एक ही स्लॉट",
-          flex: "लचीला", flexSub: "किसी भी खाली समय में",
-          trainerTitle: "पर्सनल ट्रेनर (+₹4,000 / माह)",
-          trainerSub: "चुने गए प्लान की अवधि के अनुसार शुल्क जोड़ा जाएगा।",
-          cash: "जिम में नकद", cashSub: "पहले दिन रिसेप्शन पर भुगतान करें",
-          upi: "UPI", upiSub: "फ़िलहाल काम जारी है",
+          fixed: "तय समय", fixedSub: "रोज़ एक ही स्लॉट", flex: "लचीला", flexSub: "किसी भी खाली समय में",
+          trainerTitle: "पर्सनल ट्रेनर (+₹4,000 / माह)", trainerSub: "चुने गए प्लान की अवधि के अनुसार शुल्क जोड़ा जाएगा।",
+          cash: "जिम में नकद", cashSub: "पहले दिन रिसेप्शन पर भुगतान करें", upi: "UPI", upiSub: "फ़िलहाल काम जारी है",
           upiWarn: "UPI भुगतान अभी अंडर वर्क है। कृपया आगे बढ़ने के लिए जिम में नकद चुनें।",
           next: "आगे", back: "पीछे", submit: "पुष्टि करें",
-          mobileErr: "कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।"
+          mobileErr: "कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।",
+          fillDetails: "आगे बढ़ने से पहले सभी ज़रूरी विवरण भरें।"
         },
         pa: {
-          badge: "ਮੈਂਬਰਸ਼ਿਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
-          title: "ਆਇਰਨਪਲਸ ਫਿਟਨੈੱਸ ਕਲੱਬ",
+          badge: "ਮੈਂਬਰਸ਼ਿਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ", title: "ਆਇਰਨਪਲਸ ਫਿਟਨੈੱਸ ਕਲੱਬ",
           subtitle: "ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਵਿੱਚ ਫਾਰਮ ਭਰੋ।",
-          s1: "ਭਾਸ਼ਾ ਚੁਣੋ",
-          s2: "ਨਿੱਜੀ ਵੇਰਵੇ",
-          s3: "ਟੀਚੇ, ਸਿਹਤ ਅਤੇ ਸਮਾਂ",
-          s4: "ਪਲਾਨ ਚੁਣੋ",
-          s5: "ਭੁਗਤਾਨ",
+          s1: "ਭਾਸ਼ਾ ਚੁਣੋ", s2: "ਨਿੱਜੀ ਵੇਰਵੇ", s3: "ਟੀਚੇ, ਸਿਹਤ ਅਤੇ ਸਮਾਂ",
+          s4: "ਪਲਾਨ ਚੁਣੋ", s5: "ਭੁਗਤਾਨ",
           women: "ਖਾਸ ਸੂਚਨਾ: ਸਿਰਫ਼ ਮਹਿਲਾਵਾਂ ਲਈ ਵੱਖਰਾ ਖ਼ਾਸ ਸਮਾਂ ਉਪਲਬਧ ਹੈ।",
-          fixed: "ਨਿਸ਼ਚਿਤ ਸਮਾਂ", fixedSub: "ਰੋਜ਼ ਇੱਕੋ ਸਲਾਟ",
-          flex: "ਲਚਕਦਾਰ", flexSub: "ਕਿਸੇ ਵੀ ਖਾਲੀ ਸਮੇਂ",
-          trainerTitle: "ਪਰਸਨਲ ਟ੍ਰੇਨਰ (+₹4,000 / ਮਹੀਨਾ)",
-          trainerSub: "ਚੁਣੇ ਪਲਾਨ ਦੇ ਮਹੀਨਿਆਂ ਅਨੁਸਾਰ ਫੀਸ ਜੁੜੇਗੀ।",
-          cash: "ਜਿਮ ਵਿੱਚ ਨਕਦ", cashSub: "ਪਹਿਲੇ ਦਿਨ ਕਾਊਂਟਰ 'ਤੇ ਭੁਗਤਾਨ ਕਰੋ",
-          upi: "UPI", upiSub: "ਫਿਲਹਾਲ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ",
+          fixed: "ਨਿਸ਼ਚਿਤ ਸਮਾਂ", fixedSub: "ਰੋਜ਼ ਇੱਕੋ ਸਲਾਟ", flex: "ਲਚਕਦਾਰ", flexSub: "ਕਿਸੇ ਵੀ ਖਾਲੀ ਸਮੇਂ",
+          trainerTitle: "ਪਰਸਨਲ ਟ੍ਰੇਨਰ (+₹4,000 / ਮਹੀਨਾ)", trainerSub: "ਚੁਣੇ ਪਲਾਨ ਦੇ ਮਹੀਨਿਆਂ ਅਨੁਸਾਰ ਫੀਸ ਜੁੜੇਗੀ।",
+          cash: "ਜਿਮ ਵਿੱਚ ਨਕਦ", cashSub: "ਪਹਿਲੇ ਦਿਨ ਕਾਊਂਟਰ 'ਤੇ ਭੁਗਤਾਨ ਕਰੋ", upi: "UPI", upiSub: "ਫਿਲਹਾਲ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ",
           upiWarn: "UPI ਭੁਗਤਾਨ ਇਸ ਵੇਲੇ ਅੰਡਰ ਵਰਕ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਿਮ ਵਿੱਚ ਨਕਦ ਚੁਣੋ।",
           next: "ਅੱਗੇ", back: "ਪਿੱਛੇ", submit: "ਪੁਸ਼ਟੀ ਕਰੋ",
-          mobileErr: "ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।"
+          mobileErr: "ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।",
+          fillDetails: "ਅੱਗੇ ਵਧਣ ਤੋਂ ਪਹਿਲਾਂ ਸਾਰੇ ਲੋੜੀਂਦੇ ਵੇਰਵੇ ਭਰੋ।"
         }
       };
 
@@ -564,9 +526,9 @@
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
       const mobileInput = document.getElementById("mobile");
-      const form = document.getElementById("regForm");
+      const banner = document.getElementById("stepBanner");
 
-      form.addEventListener("submit", (e) => e.preventDefault());
+      const esc = (str) => String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
       mobileInput.addEventListener("input", () => {
         mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
@@ -612,9 +574,9 @@
       function updatePaymentUI() {
         const methodEl = document.querySelector('input[name="payment"]:checked');
         const method = methodEl ? methodEl.value : "Cash at Gym";
-        const warn = document.getElementById("upiNotice");
-        warn.classList.toggle("show", method === "UPI");
+        document.getElementById("upiNotice").classList.toggle("show", method === "UPI");
         document.getElementById("err-pay").textContent = "";
+        banner.textContent = "";
       }
 
       function renderSummary() {
@@ -630,9 +592,9 @@
         const fullName = document.getElementById("fullName").value.trim() || "Member";
 
         document.getElementById("summaryBox").innerHTML = `
-          <div class="summary-row"><span>Member</span><span>${fullName} (${mobileInput.value})</span></div>
-          <div class="summary-row"><span>Timing</span><span>${mode} — ${slot}</span></div>
-          <div class="summary-row"><span>Plan (${planEl.dataset.label || "1 Month"})</span><span>₹${planPrice.toLocaleString("en-IN")}</span></div>
+          <div class="summary-row"><span>Member</span><span>${esc(fullName)} (${esc(mobileInput.value)})</span></div>
+          <div class="summary-row"><span>Timing</span><span>${esc(mode)} — ${esc(slot)}</span></div>
+          <div class="summary-row"><span>Plan (${esc(planEl.dataset.label || "1 Month")})</span><span>₹${planPrice.toLocaleString("en-IN")}</span></div>
           <div class="summary-row"><span>Personal Trainer</span><span>${hasTrainer ? "₹" + trainerCost.toLocaleString("en-IN") : "No"}</span></div>
           <div class="summary-row"><span>Total Payable</span><span>₹${total.toLocaleString("en-IN")}</span></div>
         `;
@@ -640,6 +602,7 @@
 
       function validateStep() {
         const t = i18n[getLang()] || i18n.en;
+        banner.textContent = "";
         if (step === 1) {
           const name = document.getElementById("fullName").value.trim();
           const dob = document.getElementById("dob").value;
@@ -651,13 +614,16 @@
           document.getElementById("err-gender").textContent = gender ? "" : "Required";
           document.getElementById("err-mobile").textContent = /^\d{10}$/.test(mobile) ? "" : t.mobileErr;
 
-          return Boolean(name && dob && gender && /^\d{10}$/.test(mobile));
+          const ok = Boolean(name && dob && gender && /^\d{10}$/.test(mobile));
+          if (!ok) banner.textContent = t.fillDetails;
+          return ok;
         }
         if (step === 4) {
           const methodEl = document.querySelector('input[name="payment"]:checked');
           if (methodEl && methodEl.value === "UPI") {
             document.getElementById("upiNotice").classList.add("show");
             document.getElementById("err-pay").textContent = t.upiWarn;
+            banner.textContent = t.upiWarn;
             return false;
           }
         }
@@ -674,6 +640,7 @@
         if (step === 4) renderSummary();
         if (step === 5) {
           document.getElementById("actionsBar").style.display = "none";
+          banner.textContent = "";
           document.getElementById("receiptBox").innerHTML = `
             <h2>Registration Confirmed</h2>
             <p style="margin-bottom:14px">See you at IronPulse Fitness Club. Please pay via Cash at Gym on arrival.</p>
@@ -687,13 +654,16 @@
       document.querySelectorAll('input[name="timingMode"]').forEach((r) => r.addEventListener("change", updateTimingUI));
       document.querySelectorAll('input[name="payment"]').forEach((r) => r.addEventListener("change", updatePaymentUI));
 
-      nextBtn.addEventListener("click", () => {
+      nextBtn.addEventListener("click", (e) => {
+        e.preventDefault();
         if (!validateStep()) return;
         step = Math.min(step + 1, 5);
         renderStep();
       });
 
-      prevBtn.addEventListener("click", () => {
+      prevBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        banner.textContent = "";
         step = Math.max(step - 1, 0);
         renderStep();
       });
