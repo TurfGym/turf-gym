@@ -127,28 +127,43 @@
     .step-panel.active { display: block; }
 
     /* Step 1 Language Cards */
-    .lang-card-grid { display: grid; gap: 10px; margin-top: 10px; }
+    .lang-card-grid { display: grid; gap: 12px; margin-top: 12px; }
     .lang-card {
       width: 100%;
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
+      padding: 18px 16px;
       border-radius: 16px;
-      padding: 16px 18px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
       color: var(--text);
+      text-align: left;
       cursor: pointer;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 1.1rem;
-      font-weight: 700;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
+    .lang-card:hover { background: var(--card-hover); }
     .lang-card.selected {
       border-color: var(--green-bright);
       background: var(--green-soft);
-      color: #86efac;
     }
-    .lang-card span.sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .lang-card-title { font-size: 1.2rem; font-weight: 800; }
+    .lang-card-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+    .lang-card-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: transparent;
+    }
+    .lang-card.selected .lang-card-check {
+      background: var(--green-bright);
+      border-color: var(--green-bright);
+      color: #052010;
+    }
 
     label.field-label {
       display: block;
@@ -162,7 +177,6 @@
     input[type="tel"],
     input[type="date"],
     input[type="time"],
-    textarea,
     select {
       width: 100%;
       margin-top: 7px;
@@ -174,32 +188,8 @@
       font-size: 1rem;
       font-family: inherit;
     }
-    textarea { min-height: 82px; resize: vertical; }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--green-bright);
-      outline-offset: 1px;
-    }
+    input:focus, select:focus { outline: 2px solid var(--green-bright); outline-offset: 1px; }
 
-    /* Step 3 Goals */
-    .goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-    .goal-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 12px;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-align: center;
-    }
-    .goal-card.selected {
-      border-color: var(--green-bright);
-      background: var(--green-soft);
-      color: #86efac;
-    }
-
-    /* Step 4 Plans */
     .plan-grid { display: grid; gap: 10px; margin-top: 8px; }
     .plan-card {
       position: relative;
@@ -228,6 +218,7 @@
       padding: 4px 9px;
       border-radius: 999px;
     }
+
     .option-box {
       margin-top: 14px;
       background: var(--surface);
@@ -249,6 +240,7 @@
       cursor: pointer;
     }
     .choice-btn.selected { border-color: var(--green-bright); background: var(--green-soft); color: #86efac; }
+
     .timing-pill {
       display: inline-block;
       margin-top: 8px;
@@ -296,7 +288,6 @@
     }
     .total-amount { font-size: 1.55rem; font-weight: 800; color: var(--green-bright); }
 
-    /* Step 5 Review & Confirmation */
     .summary-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -308,13 +299,13 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      padding: 11px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.93rem;
+      font-size: 0.95rem;
     }
     .summary-row:last-child { border-bottom: none; }
     .summary-key { color: var(--muted); }
-    .summary-val { font-weight: 700; text-align: right; max-width: 62%; }
+    .summary-val { font-weight: 700; text-align: right; }
     .summary-total {
       display: flex;
       justify-content: space-between;
@@ -325,12 +316,13 @@
       font-weight: 800;
     }
     .summary-total span:last-child { color: var(--green-bright); font-size: 1.45rem; }
+
     .pay-grid { display: grid; gap: 10px; margin-top: 10px; }
     .pay-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 15px;
-      padding: 14px;
+      padding: 15px;
       color: var(--text);
       font-size: 1rem;
       font-weight: 700;
@@ -338,16 +330,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
     .pay-card.selected { border-color: var(--green-bright); background: var(--green-soft); color: #86efac; }
 
-    .nav-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .nav-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 18px; }
     .nav-actions.single { grid-template-columns: 1fr; }
     .btn-back {
       padding: 13px;
@@ -369,6 +356,8 @@
       font-size: 1rem;
       cursor: pointer;
     }
+    .btn-next:disabled { opacity: 0.6; cursor: not-allowed; }
+
     .confirm-badge {
       width: 64px;
       height: 64px;
@@ -418,33 +407,46 @@
         <div class="progress-fill" id="progress-fill"></div>
       </div>
 
-      <!-- STEP 1: Language Selection -->
+      <!-- STEP 1: Choose Language -->
       <div class="step-panel active" id="step-1">
-        <h2 class="section-title" id="s1-title">Choose Your Language</h2>
-        <p class="section-sub" id="s1-sub">अपनी भाषा चुनें • ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ</p>
+        <h2 class="section-title" id="s0-title">Choose Your Language</h2>
+        <p class="section-sub" id="s0-sub">Select your preferred language to continue with Turf Gym registration.</p>
+
         <div class="lang-card-grid">
-          <button type="button" class="lang-card selected" data-pick-lang="en">
-            <span>English</span>
-            <span class="sub">Default</span>
+          <button type="button" class="lang-card selected" data-lang-card="en">
+            <div>
+              <div class="lang-card-title">English</div>
+              <div class="lang-card-sub">Continue in English</div>
+            </div>
+            <span class="lang-card-check">✓</span>
           </button>
-          <button type="button" class="lang-card" data-pick-lang="hi">
-            <span>हिन्दी</span>
-            <span class="sub">Hindi</span>
+
+          <button type="button" class="lang-card" data-lang-card="hi">
+            <div>
+              <div class="lang-card-title">हिन्दी</div>
+              <div class="lang-card-sub">हिन्दी में जारी रखें</div>
+            </div>
+            <span class="lang-card-check">✓</span>
           </button>
-          <button type="button" class="lang-card" data-pick-lang="pa">
-            <span>ਪੰਜਾਬੀ</span>
-            <span class="sub">Punjabi</span>
+
+          <button type="button" class="lang-card" data-lang-card="pa">
+            <div>
+              <div class="lang-card-title">ਪੰਜਾਬੀ</div>
+              <div class="lang-card-sub">ਪੰਜਾਬੀ ਵਿੱਚ ਜਾਰੀ ਰੱਖੋ</div>
+            </div>
+            <span class="lang-card-check">✓</span>
           </button>
         </div>
+
         <div class="nav-actions single">
-          <button type="button" class="btn-next" id="next-1">Continue</button>
+          <button type="button" class="btn-next" id="next-lang">Continue</button>
         </div>
       </div>
 
-      <!-- STEP 2: Personal Details -->
+      <!-- STEP 2: Member Registration -->
       <div class="step-panel" id="step-2">
-        <h2 class="section-title" id="s2-title">Personal Details</h2>
-        <p class="section-sub" id="s2-sub">Please enter your basic details to get started.</p>
+        <h2 class="section-title" id="s1-title">Member Registration</h2>
+        <p class="section-sub" id="s1-sub">Please enter your basic details to get started.</p>
 
         <label class="field-label" for="full-name"><span id="lbl-name">Full Name</span> <span class="req">*</span></label>
         <input id="full-name" type="text" placeholder="Enter your full name" required />
@@ -469,33 +471,10 @@
         </div>
       </div>
 
-      <!-- STEP 3: Fitness Goals -->
+      <!-- STEP 3: Membership Plans & Preferences -->
       <div class="step-panel" id="step-3">
-        <h2 class="section-title" id="s3-title">Your Fitness Goals</h2>
-        <p class="section-sub" id="s3-sub">Select one or more goals so we can guide you better.</p>
-
-        <div class="goal-grid" id="goal-grid">
-          <button type="button" class="goal-card" data-goal="Weight Loss" id="g-wl">Weight Loss</button>
-          <button type="button" class="goal-card" data-goal="Muscle Gain" id="g-mg">Muscle Gain</button>
-          <button type="button" class="goal-card" data-goal="General Fitness" id="g-gf">General Fitness</button>
-          <button type="button" class="goal-card" data-goal="Strength Training" id="g-st">Strength Training</button>
-          <button type="button" class="goal-card" data-goal="Stamina & Cardio" id="g-sc">Stamina &amp; Cardio</button>
-          <button type="button" class="goal-card" data-goal="Flexibility / Mobility" id="g-fm">Flexibility</button>
-        </div>
-
-        <label class="field-label" for="goal-note" id="lbl-goal-note">Additional Notes / Injuries (Optional)</label>
-        <textarea id="goal-note" placeholder="Any specific target, injury, or preference..."></textarea>
-
-        <div class="nav-actions">
-          <button type="button" class="btn-back" id="back-3">Back</button>
-          <button type="button" class="btn-next" id="next-3">Next</button>
-        </div>
-      </div>
-
-      <!-- STEP 4: Membership Plans & Preferences -->
-      <div class="step-panel" id="step-4">
-        <h2 class="section-title" id="s4-title">Membership Plans</h2>
-        <p class="section-sub" id="s4-sub">Choose your duration, trainer option, and arrival time.</p>
+        <h2 class="section-title" id="s2-title">Membership Plans &amp; Preferences</h2>
+        <p class="section-sub" id="s2-sub">Choose your duration, trainer option, and arrival time.</p>
 
         <label class="field-label"><span id="lbl-plan">Select a Membership Plan</span> <span class="req">*</span></label>
         <div class="plan-grid" id="plan-grid">
@@ -552,10 +531,20 @@
         </div>
 
         <div class="nav-actions">
-          <button type="button" class="btn-back" id="back-4">Back</button>
-          <button type="button" class="btn-next" id="next-4">Next</button>
+          <button type="button" class="btn-back" id="back-3">Back</button>
+          <button type="button" class="btn-next" id="next-3">Next</button>
         </div>
       </div>
 
-      <!-- STEP 5: Registration Review & Confirmation -->
-      <div class="step-panel" id="step-5">
+      <!-- STEP 4: Review & Payment Method -->
+      <div class="step-panel" id="step-4">
+        <h2 class="section-title" id="s3-title">Review &amp; Payment Method</h2>
+        <p class="section-sub" id="s3-sub">Verify your details and select how you would like to pay.</p>
+
+        <div class="summary-box">
+          <div class="summary-row"><span class="summary-key" id="sum-k-name">Full Name</span><span class="summary-val" id="sum-name">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-phone">Phone Number</span><span class="summary-val" id="sum-phone">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-dobg">DOB / Gender</span><span class="summary-val" id="sum-dobg">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-plan">Selected Plan</span><span class="summary-val" id="sum-plan">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-trainer">Personal Trainer</span><span class="summary-val" id="sum-trainer">—</span></div>
+          <div class="summary-row"><span class="summary-key" id="sum-k-arrival">Arrival Timing</span><span class="summary-val" id="sum-arrival">—</span>
