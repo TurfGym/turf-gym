@@ -3,539 +3,583 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Turf Gym Membership Registration</title>
+  <title>IronPulse Gym — Membership</title>
   <style>
     :root {
-      --bg: #070d12;
-      --surface: #0d161d;
-      --card: #111d26;
-      --card-hover: #162632;
-      --text: #f3f7fa;
-      --muted: #98a8b5;
-      --green: #16a34a;
-      --green-bright: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --purple-soft: rgba(124, 58, 237, 0.22);
-      --purple-border: rgba(167, 139, 250, 0.45);
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #0c120f;
+      --card: #131c17;
+      --card-border: #23362c;
+      --text: #ffffff;
+      --muted: #a7bdb1;
+      --accent: #16a34a;
+      --accent-bright: #22c55e;
+      --accent-hover: #15803d;
+      --input-bg: #0d1410;
+      --focus: rgba(34, 197, 94, 0.32);
+      --warn-bg: rgba(234, 179, 8, 0.12);
+      --warn-border: rgba(234, 179, 8, 0.4);
+      --warn-text: #fde047;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(22, 163, 74, 0.22) 0%, transparent 45%),
-        linear-gradient(180deg, #0a1814 0%, var(--bg) 36%);
+      background: radial-gradient(circle at top, #183123 0%, var(--bg) 58%);
       color: var(--text);
-      padding: 18px 12px 36px;
+      min-height: 100vh;
+      padding: 36px 16px;
+      line-height: 1.5;
     }
-    .app { max-width: 460px; margin: 0 auto; }
-    .brand-header { text-align: center; margin-bottom: 14px; }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 16px;
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+
+    .container { max-width: 760px; margin: 0 auto; }
+
+    .header { text-align: center; margin-bottom: 24px; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.14);
+      color: #dcfce7;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--green-soft);
-      border: 1px solid rgba(34, 197, 94, 0.35);
+
+    h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 0.96rem; }
+
+    .stepper {
       display: grid;
-      place-items: center;
-      color: var(--green-bright);
-      font-size: 1rem;
-      font-weight: 900;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
     }
-    .address-chip {
-      margin-top: 10px;
+
+    .step-pill {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 16px;
-      color: #cfe3d8;
-      font-size: 0.92rem;
-      line-height: 1.35;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 9px 6px;
       text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
+
+    .step-pill.active {
+      border-color: var(--accent-bright);
+      background: rgba(34, 197, 94, 0.16);
+      color: #ffffff;
+    }
+
+    .step-pill.done {
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+    }
+
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-top: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-    .stepper-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .step-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .lang-switch {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 2px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .lang-btn.active { background: var(--green); color: #fff; }
-    .progress-track {
-      margin-top: 12px;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 20%;
-      background: var(--green-bright);
-      transition: width 0.25s ease;
-    }
-    h2.section-title { margin: 18px 0 6px; font-size: 1.55rem; line-height: 1.2; }
-    .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
-    .step-panel { display: none; }
-    .step-panel.active { display: block; }
-
-    .lang-card-grid { display: grid; gap: 12px; margin-top: 12px; }
-    .lang-card {
-      width: 100%;
-      padding: 18px 16px;
-      border-radius: 16px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .lang-card.selected { border-color: var(--green-bright); background: var(--green-soft); }
-    .lang-card-title { font-size: 1.2rem; font-weight: 800; }
-    .lang-card-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
-    .lang-card-check {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: transparent;
-    }
-    .lang-card.selected .lang-card-check {
-      background: var(--green-bright);
-      border-color: var(--green-bright);
-      color: #052010;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
 
-    label.field-label {
-      display: block;
-      margin-top: 14px;
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .section-title {
       font-size: 0.92rem;
-      font-weight: 600;
-      color: #e6eef4;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-bright);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--card-border);
     }
-    .req { color: var(--green-bright); }
-    input[type="text"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="time"],
-    select {
-      width: 100%;
-      margin-top: 7px;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1rem;
-      font-family: inherit;
-    }
-    input:focus, select:focus { outline: 2px solid var(--green-bright); outline-offset: 1px; }
 
-    .plan-grid { display: grid; gap: 10px; margin-top: 8px; }
-    .plan-card {
-      position: relative;
-      text-align: left;
-      width: 100%;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 16px;
-      color: var(--text);
-      cursor: pointer;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
     }
-    .plan-card.selected { border-color: var(--green-bright); background: rgba(34, 197, 94, 0.08); }
-    .plan-duration { font-size: 0.95rem; color: #dbe7ef; font-weight: 600; }
-    .plan-price { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
-    .plan-monthly { font-size: 0.88rem; color: var(--green-bright); margin-top: 3px; font-weight: 600; }
-    .best-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--green);
-      color: #fff;
-      font-size: 0.72rem;
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .grid-2 .field { margin-bottom: 0; }
+
+    label { font-size: 0.9rem; font-weight: 600; color: #ffffff; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input-bg);
+      color: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .choice-card { position: relative; cursor: pointer; }
+    .choice-card input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .choice-box {
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .choice-box strong { display: block; font-size: 1rem; color: #ffffff; }
+    .choice-box small { display: block; color: #e2e8f0; margin-top: 4px; }
+
+    .price {
+      color: #ffffff;
+      font-size: 1.3rem;
       font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
+      margin-top: 6px;
     }
 
-    .option-box {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-    }
-    .option-title { font-weight: 700; font-size: 1rem; }
-    .option-sub { color: #eab308; font-size: 0.88rem; margin-top: 4px; font-weight: 600; }
-    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .choice-btn {
-      padding: 11px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .choice-btn.selected { border-color: var(--green-bright); background: var(--green-soft); color: #86efac; }
+    .price span { font-size: 0.82rem; color: #dcfce7; font-weight: 500; }
 
-    .timing-pill {
-      display: inline-block;
-      margin-top: 8px;
-      background: var(--green-soft);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
+    .choice-card input:checked + .choice-box {
+      border-color: var(--accent-bright);
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateY(-2px);
     }
-    .stack-choices { display: grid; gap: 9px; margin-top: 10px; }
-    .wide-choice {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.95rem;
+
+    .checks { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      color: #ffffff;
       cursor: pointer;
-      text-align: center;
     }
-    .wide-choice.selected { border-color: var(--green-bright); background: var(--green-soft); color: #86efac; }
-    .women-note {
-      margin-top: 12px;
-      background: var(--purple-soft);
-      border: 1px solid var(--purple-border);
-      border-radius: 14px;
+
+    .check-item input { width: auto; accent-color: var(--accent-bright); }
+
+    .notice {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #ffffff;
+      border-radius: 12px;
       padding: 12px 14px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: #e9d5ff;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
-    .total-box {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px 16px;
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .warn-box.show { display: block; }
+
+    .addon-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      cursor: pointer;
     }
-    .total-amount { font-size: 1.55rem; font-weight: 800; color: var(--green-bright); }
 
-    .summary-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 6px 16px;
+    .addon-box input { width: 18px; height: 18px; accent-color: var(--accent-bright); }
+
+    .summary {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
+
     .summary-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
       gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
+      padding: 6px 0;
+      font-size: 0.94rem;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .summary-row:last-child { border-bottom: none; }
-    .summary-key { color: var(--muted); }
-    .summary-val { font-weight: 700; text-align: right; }
-    .summary-total {
+
+    .summary-row:last-child { border-bottom: none; font-weight: 800; font-size: 1.05rem; }
+
+    .actions {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      padding: 12px 4px 4px;
-      font-size: 1.2rem;
-      font-weight: 800;
+      gap: 12px;
+      margin-top: 20px;
     }
-    .summary-total span:last-child { color: var(--green-bright); font-size: 1.45rem; }
 
-    .pay-grid { display: grid; gap: 10px; margin-top: 10px; }
-    .pay-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 15px;
-      padding: 15px;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .pay-card.selected { border-color: var(--green-bright); background: var(--green-soft); color: #86efac; }
-
-    .nav-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 18px; }
-    .nav-actions.single { grid-template-columns: 1fr; }
-    .btn-back {
-      padding: 13px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .btn-next {
-      padding: 13px 16px;
-      border-radius: 14px;
+    button {
       border: none;
-      background: var(--green-bright);
-      color: #052010;
-      font-weight: 800;
-      font-size: 1rem;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
     }
-    .btn-next:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .confirm-badge {
-      width: 64px;
-      height: 64px;
-      margin: 6px auto 12px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      display: grid;
-      place-items: center;
-      color: var(--green-bright);
-      font-size: 1.9rem;
-      font-weight: 900;
+    .btn-secondary {
+      background: #213329;
+      color: #ffffff;
+      border: 1px solid var(--card-border);
     }
-    .center { text-align: center; }
-    .ref-val { color: var(--green-bright); font-family: ui-monospace, monospace; }
-    .status-msg { margin-top: 12px; text-align: center; font-size: 0.92rem; color: #86efac; min-height: 1.2em; }
-    .footer-note { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 18px; }
-    @media print {
-      body { background: #fff; color: #000; padding: 0; }
-      .lang-switch, .nav-actions, .footer-note, #print-btn, #reset-btn { display: none !important; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      margin-left: auto;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .error { color: #fca5a5; font-size: 0.85rem; margin-top: 4px; min-height: 18px; }
+
+    .receipt {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .receipt h2 { color: var(--accent-bright); margin-bottom: 8px; }
+
+    @media (max-width: 640px) {
+      .grid-2, .option-grid, .plans-grid, .stepper { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="brand-header">
-      <div class="brand-pill">
-        <span class="brand-icon">TG</span>
-        <span>Turf Gym</span>
-      </div>
-      <div class="address-chip" id="address-text">
-        Turf Gym, Old Anaj Mandi, Jhansa-136130
-      </div>
+  <main class="container">
+    <header class="header">
+      <span class="badge" id="t-badge">Membership Registration</span>
+      <h1 id="t-title">IronPulse Fitness Club</h1>
+      <p class="subtitle" id="t-subtitle">Multi-step enrollment in your preferred language.</p>
     </header>
 
-    <section class="card">
-      <div class="stepper-top">
-        <span class="step-label" id="step-label">STEP 1 OF 5</span>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
-          <button type="button" class="lang-btn" data-lang="pa" onclick="setLanguage('pa')">ਪੰਜਾਬੀ</button>
+    <nav class="stepper" aria-label="Steps">
+      <div class="step-pill active" id="pill-0">1. Language</div>
+      <div class="step-pill" id="pill-1">2. Details</div>
+      <div class="step-pill" id="pill-2">3. Goals</div>
+      <div class="step-pill" id="pill-3">4. Plan</div>
+      <div class="step-pill" id="pill-4">5. Payment</div>
+    </nav>
+
+    <form class="card" id="regForm" novalidate>
+      <!-- Step 1: Language -->
+      <section class="panel active" data-step="0">
+        <h2 class="section-title" id="t-s1">Choose Your Language</h2>
+        <div class="option-grid">
+          <label class="choice-card">
+            <input type="radio" name="lang" value="en" checked />
+            <div class="choice-box"><strong>English</strong><small>Default</small></div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="lang" value="hi" />
+            <div class="choice-box"><strong>हिन्दी</strong><small>Hindi</small></div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="lang" value="pa" />
+            <div class="choice-box"><strong>ਪੰਜਾਬੀ</strong><small>Punjabi</small></div>
+          </label>
         </div>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
+      </section>
 
-      <!-- STEP 1: Choose Language -->
-      <div class="step-panel active" id="step-1">
-        <h2 class="section-title" id="s0-title">Choose Your Language</h2>
-        <p class="section-sub" id="s0-sub">Select your preferred language to continue with Turf Gym registration.</p>
+      <!-- Step 2: Personal Details -->
+      <section class="panel" data-step="1">
+        <h2 class="section-title" id="t-s2">Personal Details</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fullName" id="l-name">Full Name</label>
+            <input id="fullName" type="text" placeholder="Aarav Sharma" required />
+            <div class="error" id="err-name"></div>
+          </div>
+          <div class="field">
+            <label for="dob" id="l-dob">Date of Birth</label>
+            <input id="dob" type="date" required />
+            <div class="error" id="err-dob"></div>
+          </div>
+          <div class="field">
+            <label for="gender" id="l-gender">Gender</label>
+            <select id="gender" required>
+              <option value="">Select</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="error" id="err-gender"></div>
+          </div>
+          <div class="field">
+            <label for="mobile" id="l-mobile">Mobile Number (10 digits)</label>
+            <input id="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
+            <div class="error" id="err-mobile"></div>
+          </div>
+        </div>
+      </section>
 
-        <div class="lang-card-grid">
-          <button type="button" class="lang-card selected" data-lang-card="en" onclick="setLanguage('en')">
-            <div>
-              <div class="lang-card-title">English</div>
-              <div class="lang-card-sub">Continue in English</div>
+      <!-- Step 3: Goals & Timings -->
+      <section class="panel" data-step="2">
+        <h2 class="section-title" id="t-s3">Goals, Health &amp; Timings</h2>
+        <div class="notice" id="t-women-notice">
+          Special Notice: Separate special workout timings are available for women only.
+        </div>
+
+        <div class="field">
+          <label id="l-goals">Fitness Goals</label>
+          <div class="checks">
+            <label class="check-item"><input type="checkbox" name="goals" value="Weight Loss" checked /> <span id="g-loss">Weight Loss</span></label>
+            <label class="check-item"><input type="checkbox" name="goals" value="Muscle Gain" /> <span id="g-muscle">Muscle Gain</span></label>
+            <label class="check-item"><input type="checkbox" name="goals" value="Stamina" /> <span id="g-stamina">Stamina</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="l-timing-mode">Workout Timing Preference</label>
+          <div class="grid-2">
+            <label class="choice-card">
+              <input type="radio" name="timingMode" value="Fixed" checked />
+              <div class="choice-box"><strong id="t-fixed">Fixed Time</strong><small id="t-fixed-sub">Same slot daily</small></div>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="timingMode" value="Flexible" />
+              <div class="choice-box"><strong id="t-flex">Flexible</strong><small id="t-flex-sub">Any open slot</small></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="fixedSlotWrap">
+          <label for="slot" id="l-slot">Preferred Fixed Slot</label>
+          <select id="slot">
+            <option value="Morning (6 AM - 9 AM)">Morning (6 AM - 9 AM)</option>
+            <option value="Women Special (10 AM - 12 PM)">Women Special (10 AM - 12 PM)</option>
+            <option value="Evening (5 PM - 9 PM)">Evening (5 PM - 9 PM)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="health" id="l-health">Health Concerns / Injuries</label>
+          <textarea id="health" placeholder="Knee pain, BP, asthma, etc."></textarea>
+        </div>
+      </section>
+
+      <!-- Step 4: Plan & Trainer -->
+      <section class="panel" data-step="3">
+        <h2 class="section-title" id="t-s4">Choose Membership Plan</h2>
+        <div class="plans-grid">
+          <label class="choice-card">
+            <input type="radio" name="plan" value="2000" data-label="1 Month" checked />
+            <div class="choice-box">
+              <strong id="p-1m">1 Month</strong>
+              <div class="price">₹2,000 <span>/ 1 mo</span></div>
             </div>
-            <span class="lang-card-check">✓</span>
-          </button>
-
-          <button type="button" class="lang-card" data-lang-card="hi" onclick="setLanguage('hi')">
-            <div>
-              <div class="lang-card-title">हिन्दी</div>
-              <div class="lang-card-sub">हिन्दी में जारी रखें</div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="plan" value="4500" data-label="3 Months" />
+            <div class="choice-box">
+              <strong id="p-3m">3 Months</strong>
+              <div class="price">₹4,500 <span>/ 3 mo</span></div>
             </div>
-            <span class="lang-card-check">✓</span>
-          </button>
-
-          <button type="button" class="lang-card" data-lang-card="pa" onclick="setLanguage('pa')">
-            <div>
-              <div class="lang-card-title">ਪੰਜਾਬੀ</div>
-              <div class="lang-card-sub">ਪੰਜਾਬੀ ਵਿੱਚ ਜਾਰੀ ਰੱਖੋ</div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="plan" value="7500" data-label="6 Months" />
+            <div class="choice-box">
+              <strong id="p-6m">6 Months</strong>
+              <div class="price">₹7,500 <span>/ 6 mo</span></div>
             </div>
-            <span class="lang-card-check">✓</span>
-          </button>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="plan" value="12000" data-label="12 Months" />
+            <div class="choice-box">
+              <strong id="p-12m">12 Months</strong>
+              <div class="price">₹12,000 <span>/ 12 mo</span></div>
+            </div>
+          </label>
         </div>
 
-        <div class="nav-actions single">
-          <button type="button" class="btn-next" id="next-lang" onclick="goToStep(2)">Continue</button>
+        <label class="addon-box" for="trainer">
+          <div>
+            <strong id="t-trainer-title">Personal Trainer Add-on (+₹4,000 / month)</strong>
+            <div style="font-size:0.86rem;color:var(--muted)" id="t-trainer-sub">Dedicated 1-on-1 coaching calculated for your selected plan duration.</div>
+          </div>
+          <input type="checkbox" id="trainer" />
+        </label>
+      </section>
+
+      <!-- Step 5: Payment -->
+      <section class="panel" data-step="4">
+        <h2 class="section-title" id="t-s5">Payment</h2>
+        <div class="summary" id="summaryBox"></div>
+
+        <div class="grid-2">
+          <label class="choice-card">
+            <input type="radio" name="payment" value="Cash at Gym" checked />
+            <div class="choice-box">
+              <strong id="pay-cash">Cash at Gym</strong>
+              <small id="pay-cash-sub">Pay at front desk on Day 1</small>
+            </div>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="payment" value="UPI" />
+            <div class="choice-box">
+              <strong id="pay-upi">UPI</strong>
+              <small id="pay-upi-sub">Currently under work</small>
+            </div>
+          </label>
         </div>
+
+        <div class="warn-box" id="upiNotice">
+          UPI payment is currently under work. Please select Cash at Gym to complete your registration.
+        </div>
+        <div class="error" id="err-pay"></div>
+      </section>
+
+      <!-- Receipt -->
+      <section class="panel" data-step="5">
+        <div class="receipt" id="receiptBox"></div>
+      </section>
+
+      <div class="actions" id="actionsBar">
+        <button type="button" class="btn-secondary" id="prevBtn" disabled>Back</button>
+        <button type="button" class="btn-primary" id="nextBtn">Next</button>
       </div>
+    </form>
+  </main>
 
-      <!-- STEP 2: Member Registration -->
-      <div class="step-panel" id="step-2">
-        <h2 class="section-title" id="s1-title">Member Registration</h2>
-        <p class="section-sub" id="s1-sub">Please enter your basic details to get started.</p>
+  <script>
+    const i18n = {
+      en: {
+        badge: "Membership Registration",
+        title: "IronPulse Fitness Club",
+        subtitle: "Multi-step enrollment in your preferred language.",
+        s1: "Choose Your Language",
+        s2: "Personal Details",
+        s3: "Goals, Health & Timings",
+        s4: "Choose Membership Plan",
+        s5: "Payment",
+        women: "Special Notice: Separate special workout timings are available for women only.",
+        fixed: "Fixed Time", fixedSub: "Same slot daily",
+        flex: "Flexible", flexSub: "Any open slot",
+        trainerTitle: "Personal Trainer Add-on (+₹4,000 / month)",
+        trainerSub: "Dedicated 1-on-1 coaching calculated for your selected plan duration.",
+        cash: "Cash at Gym", cashSub: "Pay at front desk on Day 1",
+        upi: "UPI", upiSub: "Currently under work",
+        upiWarn: "UPI payment is currently under work. Please select Cash at Gym to complete your registration.",
+        next: "Next", back: "Back", submit: "Confirm Membership",
+        mobileErr: "Enter a valid 10-digit mobile number."
+      },
+      hi: {
+        badge: "सदस्यता पंजीकरण",
+        title: "आयरनपल्स फिटनेस क्लब",
+        subtitle: "अपनी पसंद की भाषा में सदस्यता फॉर्म भरें।",
+        s1: "भाषा चुनें",
+        s2: "व्यक्तिगत विवरण",
+        s3: "लक्ष्य, स्वास्थ्य और समय",
+        s4: "प्लान चुनें",
+        s5: "भुगतान",
+        women: "विशेष सूचना: केवल महिलाओं के लिए अलग विशेष समय उपलब्ध है।",
+        fixed: "तय समय", fixedSub: "रोज़ एक ही स्लॉट",
+        flex: "लचीला", flexSub: "किसी भी खाली समय में",
+        trainerTitle: "पर्सनल ट्रेनर (+₹4,000 / माह)",
+        trainerSub: "चुने गए प्लान की अवधि के अनुसार शुल्क जोड़ा जाएगा।",
+        cash: "जिम में नकद", cashSub: "पहले दिन रिसेप्शन पर भुगतान करें",
+        upi: "UPI", upiSub: "फ़िलहाल काम जारी है",
+        upiWarn: "UPI भुगतान अभी अंडर वर्क है। कृपया आगे बढ़ने के लिए जिम में नकद चुनें।",
+        next: "आगे", back: "पीछे", submit: "पुष्टि करें",
+        mobileErr: "कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।"
+      },
+      pa: {
+        badge: "ਮੈਂਬਰਸ਼ਿਪ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+        title: "ਆਇਰਨਪਲਸ ਫਿਟਨੈੱਸ ਕਲੱਬ",
+        subtitle: "ਆਪਣੀ ਪਸੰਦੀਦਾ ਭਾਸ਼ਾ ਵਿੱਚ ਫਾਰਮ ਭਰੋ।",
+        s1: "ਭਾਸ਼ਾ ਚੁਣੋ",
+        s2: "ਨਿੱਜੀ ਵੇਰਵੇ",
+        s3: "ਟੀਚੇ, ਸਿਹਤ ਅਤੇ ਸਮਾਂ",
+        s4: "ਪਲਾਨ ਚੁਣੋ",
+        s5: "ਭੁਗਤਾਨ",
+        women: "ਖਾਸ ਸੂਚਨਾ: ਸਿਰਫ਼ ਮਹਿਲਾਵਾਂ ਲਈ ਵੱਖਰਾ ਖ਼ਾਸ ਸਮਾਂ ਉਪਲਬਧ ਹੈ।",
+        fixed: "ਨਿਸ਼ਚਿਤ ਸਮਾਂ", fixedSub: "ਰੋਜ਼ ਇੱਕੋ ਸਲਾਟ",
+        flex: "ਲਚਕਦਾਰ", flexSub: "ਕਿਸੇ ਵੀ ਖਾਲੀ ਸਮੇਂ",
+        trainerTitle: "ਪਰਸਨਲ ਟ੍ਰੇਨਰ (+₹4,000 / ਮਹੀਨਾ)",
+        trainerSub: "ਚੁਣੇ ਪਲਾਨ ਦੇ ਮਹੀਨਿਆਂ ਅਨੁਸਾਰ ਫੀਸ ਜੁੜੇਗੀ।",
+        cash: "ਜਿਮ ਵਿੱਚ ਨਕਦ", cashSub: "ਪਹਿਲੇ ਦਿਨ ਕਾਊਂਟਰ 'ਤੇ ਭੁਗਤਾਨ ਕਰੋ",
+        upi: "UPI", upiSub: "ਫਿਲਹਾਲ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ",
+        upiWarn: "UPI ਭੁਗਤਾਨ ਇਸ ਵੇਲੇ ਅੰਡਰ ਵਰਕ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਿਮ ਵਿੱਚ ਨਕਦ ਚੁਣੋ।",
+        next: "ਅੱਗੇ", back: "ਪਿੱਛੇ", submit: "ਪੁਸ਼ਟੀ ਕਰੋ",
+        mobileErr: "ਕਿਰਪਾ ਕਰਕੇ 10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।"
+      }
+    };
 
-        <label class="field-label" for="full-name"><span id="lbl-name">Full Name</span> <span class="req">*</span></label>
-        <input id="full-name" type="text" placeholder="Enter your full name" required />
+    const monthsByPlan = { "2000": 1, "4500": 3, "7500": 6, "12000": 12 };
+    let step = 0;
 
-        <label class="field-label" for="phone"><span id="lbl-phone">Phone Number (10 Digits)</span> <span class="req">*</span></label>
-        <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="+91 9876543210" required />
+    const panels = [...document.querySelectorAll(".panel")];
+    const pills = [...document.querySelectorAll(".step-pill")];
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const mobileInput = document.getElementById("mobile");
 
-        <label class="field-label" for="dob"><span id="lbl-dob">Date of Birth</span> <span class="req">*</span></label>
-        <input id="dob" type="date" required />
+    mobileInput.addEventListener("input", () => {
+      mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+    });
 
-        <label class="field-label" for="gender"><span id="lbl-gender">Gender</span> <span class="req">*</span></label>
-        <select id="gender" required>
-          <option value="" id="opt-gender-default">Select Gender</option>
-          <option value="Male" id="opt-male">Male</option>
-          <option value="Female" id="opt-female">Female</option>
-          <option value="Other" id="opt-other">Other</option>
-        </select>
+    function getLang() {
+      return document.querySelector('input[name="lang"]:checked').value;
+    }
 
-        <div class="nav-actions">
-          <button type="button" class="btn-back" id="back-2" onclick="goToStep(1)">Back</button>
-          <button type="button" class="btn-next" id="next-2" onclick="validateStep2()">Next</button>
-        </div>
-      </div>
-
-      <!-- STEP 3: Membership Plans & Preferences -->
-      <div class="step-panel" id="step-3">
-        <h2 class="section-title" id="s2-title">Membership Plans &amp; Preferences</h2>
-        <p class="section-sub" id="s2-sub">Choose your duration, trainer option, and arrival time.</p>
-
-        <label class="field-label"><span id="lbl-plan">Select a Membership Plan</span> <span class="req">*</span></label>
-        <div class="plan-grid" id="plan-grid">
-          <button type="button" class="plan-card" data-plan="1 Month" onclick="selectPlan('1 Month', 1, 2000, this)">
-            <div class="plan-duration" data-i18n="p1">1 Month</div>
-            <div class="plan-price">₹2,000</div>
-            <div class="plan-monthly" data-i18n="p1m">₹2,000 / month</div>
-          </button>
-          <button type="button" class="plan-card selected" data-plan="3 Months" onclick="selectPlan('3 Months', 3, 4500, this)">
-            <div class="plan-duration" data-i18n="p3">3 Months</div>
-            <div class="plan-price">₹4,500</div>
-            <div class="plan-monthly" data-i18n="p3m">₹1,500 / month</div>
-          </button>
-          <button type="button" class="plan-card" data-plan="6 Months" onclick="selectPlan('6 Months', 6, 7500, this)">
-            <div class="plan-duration" data-i18n="p6">6 Months</div>
-            <div class="plan-price">₹7,500</div>
-            <div class="plan-monthly" data-i18n="p6m">₹1,250 / month</div>
-          </button>
-          <button type="button" class="plan-card" data-plan="12 Months" onclick="selectPlan('12 Months', 12, 12000, this)">
-            <span class="best-badge" id="best-value-badge">BEST VALUE</span>
-            <div class="plan-duration" data-i18n="p12">12 Months</div>
-            <div class="plan-price">₹12,000</div>
-            <div class="plan-monthly" data-i18n="p12m">₹1,000 / month</div>
-          </button>
-        </div>
-
-        <div class="option-box">
-          <div class="option-title" id="trainer-q">Do you require a personal trainer?</div>
-          <div class="option-sub" id="trainer-fee">Charges: ₹4,000 per month</div>
-          <div class="choice-row">
-            <button type="button" class="choice-btn" id="trainer-yes" onclick="setTrainer(true)">Yes</button>
-            <button type="button" class="choice-btn selected" id="trainer-no" onclick="setTrainer(false)">No</button>
-          </div>
-        </div>
-
-        <div class="option-box">
-          <div class="option-title" id="arrival-q">Preferred Time of Arrival</div>
-          <div class="timing-pill" id="gym-timings">Gym Timings: 5:30 AM – 9:30 PM</div>
-          <div class="stack-choices">
-            <button type="button" class="wide-choice" id="arrival-specific" onclick="setArrival('specific')">Specific Time of Arrival</button>
-            <button type="button" class="wide-choice selected" id="arrival-flexible" onclick="setArrival('flexible')">Open-ended / Flexible</button>
-          </div>
-          <div id="specific-time-wrap" style="display:none; margin-top:10px;">
-            <input type="time" id="specific-time" value="06:30" onchange="updateTotalsAndSummary()" />
-          </div>
-          <div class="women-note" id="women-note">
-            ⓘ Special timings for a women-only batch are available. Please consult the receptionist for details.
-          </div>
-        </div>
-
-        <div class="total-box">
-          <span id="est-total-label">Estimated Total Fee</span>
-          <span class="total-amount" id="est-total-val">₹4,500</span>
-        </div>
-
-        <div class="nav-actions">
-          <button type="button" class="btn-back" id="back-3" onclick="goToStep(2)">Back</button>
-          <button type="button" class="btn-next" id="next-3" onclick="goToStep(4)">Next</button>
-        </div>
-      </div>
-
-      <!-- STEP 4: Review & Payment Method -->
-      <div class="step-panel" id="step-4">
-        <h2 class="section-title" id="s3-title">Review &amp; Payment Method</h2>
-        <p class="section-sub" id="s3-sub">Verify your details and select how you would like to pay.</p>
-
-        <div class="summary-box">
-          <div class="summary-row"><span class="summary-key" id="sum-k-name">Full Name</span><span class="summary-val" id="sum-name">—</span></div>
-          <div class="summary-row"><span class="summary-key" id="sum-k-phone">Phone Number</span><span class="summary-val" id="sum-phone">—</span></div>
-          <div class="summary-row"><span class="summary-key" id="sum-k-dobg">DOB / Gender</span><span class="summary-val" id="sum-dobg">—</span></div>
-          <div class="summary-row"><span class="summary-key" id="sum-k-plan">Selected Plan</span><span class="summary-val" id="sum-
+    function applyLang() {
+      const t = i18n[getLang()];
+      document.getElementById("t-badge").textContent = t.badge;
+      document.getElementById("t-title").textContent = t.title;
+  
