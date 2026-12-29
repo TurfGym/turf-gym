@@ -126,7 +126,6 @@
     .step-panel { display: none; }
     .step-panel.active { display: block; }
 
-    /* Step 1 Language Cards */
     .lang-card-grid { display: grid; gap: 12px; margin-top: 12px; }
     .lang-card {
       width: 100%;
@@ -140,13 +139,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .lang-card:hover { background: var(--card-hover); }
-    .lang-card.selected {
-      border-color: var(--green-bright);
-      background: var(--green-soft);
-    }
+    .lang-card.selected { border-color: var(--green-bright); background: var(--green-soft); }
     .lang-card-title { font-size: 1.2rem; font-weight: 800; }
     .lang-card-sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
     .lang-card-check {
@@ -202,7 +196,6 @@
       color: var(--text);
       cursor: pointer;
     }
-    .plan-card:hover { background: var(--card-hover); }
     .plan-card.selected { border-color: var(--green-bright); background: rgba(34, 197, 94, 0.08); }
     .plan-duration { font-size: 0.95rem; color: #dbe7ef; font-weight: 600; }
     .plan-price { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
@@ -398,9 +391,9 @@
       <div class="stepper-top">
         <span class="step-label" id="step-label">STEP 1 OF 5</span>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
-          <button type="button" class="lang-btn" data-lang="pa">ਪੰਜਾਬੀ</button>
+          <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" onclick="setLanguage('hi')">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="pa" onclick="setLanguage('pa')">ਪੰਜਾਬੀ</button>
         </div>
       </div>
       <div class="progress-track">
@@ -413,7 +406,7 @@
         <p class="section-sub" id="s0-sub">Select your preferred language to continue with Turf Gym registration.</p>
 
         <div class="lang-card-grid">
-          <button type="button" class="lang-card selected" data-lang-card="en">
+          <button type="button" class="lang-card selected" data-lang-card="en" onclick="setLanguage('en')">
             <div>
               <div class="lang-card-title">English</div>
               <div class="lang-card-sub">Continue in English</div>
@@ -421,7 +414,7 @@
             <span class="lang-card-check">✓</span>
           </button>
 
-          <button type="button" class="lang-card" data-lang-card="hi">
+          <button type="button" class="lang-card" data-lang-card="hi" onclick="setLanguage('hi')">
             <div>
               <div class="lang-card-title">हिन्दी</div>
               <div class="lang-card-sub">हिन्दी में जारी रखें</div>
@@ -429,7 +422,7 @@
             <span class="lang-card-check">✓</span>
           </button>
 
-          <button type="button" class="lang-card" data-lang-card="pa">
+          <button type="button" class="lang-card" data-lang-card="pa" onclick="setLanguage('pa')">
             <div>
               <div class="lang-card-title">ਪੰਜਾਬੀ</div>
               <div class="lang-card-sub">ਪੰਜਾਬੀ ਵਿੱਚ ਜਾਰੀ ਰੱਖੋ</div>
@@ -439,7 +432,7 @@
         </div>
 
         <div class="nav-actions single">
-          <button type="button" class="btn-next" id="next-lang">Continue</button>
+          <button type="button" class="btn-next" id="next-lang" onclick="goToStep(2)">Continue</button>
         </div>
       </div>
 
@@ -466,8 +459,8 @@
         </select>
 
         <div class="nav-actions">
-          <button type="button" class="btn-back" id="back-2">Back</button>
-          <button type="button" class="btn-next" id="next-2">Next</button>
+          <button type="button" class="btn-back" id="back-2" onclick="goToStep(1)">Back</button>
+          <button type="button" class="btn-next" id="next-2" onclick="validateStep2()">Next</button>
         </div>
       </div>
 
@@ -478,22 +471,22 @@
 
         <label class="field-label"><span id="lbl-plan">Select a Membership Plan</span> <span class="req">*</span></label>
         <div class="plan-grid" id="plan-grid">
-          <button type="button" class="plan-card" data-plan="1 Month" data-price="2000">
+          <button type="button" class="plan-card" data-plan="1 Month" onclick="selectPlan('1 Month', 1, 2000, this)">
             <div class="plan-duration" data-i18n="p1">1 Month</div>
             <div class="plan-price">₹2,000</div>
             <div class="plan-monthly" data-i18n="p1m">₹2,000 / month</div>
           </button>
-          <button type="button" class="plan-card selected" data-plan="3 Months" data-price="4500">
+          <button type="button" class="plan-card selected" data-plan="3 Months" onclick="selectPlan('3 Months', 3, 4500, this)">
             <div class="plan-duration" data-i18n="p3">3 Months</div>
             <div class="plan-price">₹4,500</div>
             <div class="plan-monthly" data-i18n="p3m">₹1,500 / month</div>
           </button>
-          <button type="button" class="plan-card" data-plan="6 Months" data-price="7500">
+          <button type="button" class="plan-card" data-plan="6 Months" onclick="selectPlan('6 Months', 6, 7500, this)">
             <div class="plan-duration" data-i18n="p6">6 Months</div>
             <div class="plan-price">₹7,500</div>
             <div class="plan-monthly" data-i18n="p6m">₹1,250 / month</div>
           </button>
-          <button type="button" class="plan-card" data-plan="12 Months" data-price="12000">
+          <button type="button" class="plan-card" data-plan="12 Months" onclick="selectPlan('12 Months', 12, 12000, this)">
             <span class="best-badge" id="best-value-badge">BEST VALUE</span>
             <div class="plan-duration" data-i18n="p12">12 Months</div>
             <div class="plan-price">₹12,000</div>
@@ -505,8 +498,8 @@
           <div class="option-title" id="trainer-q">Do you require a personal trainer?</div>
           <div class="option-sub" id="trainer-fee">Charges: ₹4,000 per month</div>
           <div class="choice-row">
-            <button type="button" class="choice-btn" id="trainer-yes">Yes</button>
-            <button type="button" class="choice-btn selected" id="trainer-no">No</button>
+            <button type="button" class="choice-btn" id="trainer-yes" onclick="setTrainer(true)">Yes</button>
+            <button type="button" class="choice-btn selected" id="trainer-no" onclick="setTrainer(false)">No</button>
           </div>
         </div>
 
@@ -514,11 +507,11 @@
           <div class="option-title" id="arrival-q">Preferred Time of Arrival</div>
           <div class="timing-pill" id="gym-timings">Gym Timings: 5:30 AM – 9:30 PM</div>
           <div class="stack-choices">
-            <button type="button" class="wide-choice" id="arrival-specific">Specific Time of Arrival</button>
-            <button type="button" class="wide-choice selected" id="arrival-flexible">Open-ended / Flexible</button>
+            <button type="button" class="wide-choice" id="arrival-specific" onclick="setArrival('specific')">Specific Time of Arrival</button>
+            <button type="button" class="wide-choice selected" id="arrival-flexible" onclick="setArrival('flexible')">Open-ended / Flexible</button>
           </div>
           <div id="specific-time-wrap" style="display:none; margin-top:10px;">
-            <input type="time" id="specific-time" value="06:30" />
+            <input type="time" id="specific-time" value="06:30" onchange="updateTotalsAndSummary()" />
           </div>
           <div class="women-note" id="women-note">
             ⓘ Special timings for a women-only batch are available. Please consult the receptionist for details.
@@ -531,8 +524,8 @@
         </div>
 
         <div class="nav-actions">
-          <button type="button" class="btn-back" id="back-3">Back</button>
-          <button type="button" class="btn-next" id="next-3">Next</button>
+          <button type="button" class="btn-back" id="back-3" onclick="goToStep(2)">Back</button>
+          <button type="button" class="btn-next" id="next-3" onclick="goToStep(4)">Next</button>
         </div>
       </div>
 
@@ -545,6 +538,4 @@
           <div class="summary-row"><span class="summary-key" id="sum-k-name">Full Name</span><span class="summary-val" id="sum-name">—</span></div>
           <div class="summary-row"><span class="summary-key" id="sum-k-phone">Phone Number</span><span class="summary-val" id="sum-phone">—</span></div>
           <div class="summary-row"><span class="summary-key" id="sum-k-dobg">DOB / Gender</span><span class="summary-val" id="sum-dobg">—</span></div>
-          <div class="summary-row"><span class="summary-key" id="sum-k-plan">Selected Plan</span><span class="summary-val" id="sum-plan">—</span></div>
-          <div class="summary-row"><span class="summary-key" id="sum-k-trainer">Personal Trainer</span><span class="summary-val" id="sum-trainer">—</span></div>
-          <div class="summary-row"><span class="summary-key" id="sum-k-arrival">Arrival Timing</span><span class="summary-val" id="sum-arrival">—</span>
+          <div class="summary-row"><span class="summary-key" id="sum-k-plan">Selected Plan</span><span class="summary-val" id="sum-
