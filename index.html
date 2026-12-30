@@ -820,6 +820,18 @@
             </div>
           </div>
         </form>
+        <div class="complete-screen" id="completeScreen" aria-live="polite">
+          <span class="complete-badge">REGISTRATION COMPLETE</span>
+          <h3 style="margin: 0 0 8px;">Welcome to Turf Gym, Jhansa!</h3>
+          <p class="sub" style="margin: 0 auto 14px;">
+            Your registration has been sent via Web3Forms. Save your ID for reception:
+          </p>
+          <div style="font-size: 1.35rem; font-weight: 800; color: #00e5ff;" id="doneRegId">TURF-000000</div>
+          <div class="summary-grid" id="doneRecapGrid" style="text-align: left; margin-top: 18px;"></div>
+          <div class="complete-actions">
+            <a href="#top" class="btn btn-primary" id="backToSiteBtn">← Back to Site</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1049,6 +1061,42 @@
       });
 
       updateUI();
+
+      (function () {
+        const form = document.getElementById("registrationForm");
+        const completeScreen = document.getElementById("completeScreen");
+        const backToSiteBtn = document.getElementById("backToSiteBtn");
+        if (!form || !completeScreen) return;
+
+        function showCompleteScreen() {
+          const regId = document.getElementById("hiddenRegId")?.value || document.getElementById("regIdDisplay")?.textContent || "TURF-DONE";
+          const recapHtml = document.getElementById("recapGrid")?.innerHTML || "";
+
+          document.getElementById("doneRegId").textContent = regId;
+          document.getElementById("doneRecapGrid").innerHTML = recapHtml;
+
+          form.style.display = "none";
+          document.getElementById("stepper")?.style.setProperty("display", "none");
+          completeScreen.classList.add("active");
+          completeScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        const statusEl = document.getElementById("submitStatus");
+        if (statusEl) {
+          const observer = new MutationObserver(() => {
+            if (/sent/i.test(statusEl.textContent || "")) {
+              showCompleteScreen();
+            }
+          });
+          observer.observe(statusEl, { childList: true, characterData: true, subtree: true });
+        }
+
+        backToSiteBtn?.addEventListener("click", () => {
+          completeScreen.classList.remove("active");
+          form.style.display = "";
+          document.getElementById("stepper")?.style.setProperty("display", "");
+        });
+      })();
     })();
   </script>
 </body>
